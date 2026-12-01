@@ -25,6 +25,10 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <cerrno>
+#include <system_error>
 #include "io.hpp"
 #include "_fs.hpp"
 
