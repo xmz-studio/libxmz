@@ -30,27 +30,57 @@
 
 namespace xmz {
 	namespace fs {
-		inline bool mkdir(const std::string& path) {
-			try {
-				std::filesystem::create_directories(path);
-				return true;
-			} catch (const std::filesystem::filesystem_error&) {
+		inline bool mkdir(const std::string& path, std::error_code& ec) noexcept
+		{ std::filesystem::create_directories(path, ec); return !ec; }
+
+		inline bool mkdir(const std::string& path) noexcept
+		{ std::error_code ec; return mkdir(path, ec); }
+
+		inline bool touch(const std::string& filename,
+						  std::error_code& ec) noexcept
+		{
+			int fd = ::open(filename.c_str(), O_WRONLY | O_CREAT, 0644);
+			if (fd < 0) {
+				ec = std::error_code(errno, std::system_category());
 				return false;
 			}
-		}
-
-		inline bool touch(const std::string& filename) {
-			try {
-				std::ofstream file(filename);
-				if (!file) return false;
-				file.close();
-				return true;
-			} catch (const std::exception&) {
+			::close(fd);
+			struct timespec times[2] = {
+				{0, UTIME_NOW},
+				{0, UTIME_NOW}
+			};
+			if (::utimensat(AT_FDCWD, filename.c_str(), times, 0) != 0) {
+				ec = std::error_code(errno, std::system_category());
 				return false;
 			}
+			return true;
 		}
 
-		inline const auto& emptyfile = touch;
+		inline bool touch(const std::string& filename) noexcept
+		{
+			std::error_code ec;
+			return touch(filename, ec);
+		}
+
+		inline bool emptyfile(const std::string& filename,
+							  std::error_code& ec) noexcept
+		{
+			int fd = ::open(filename.c_str(), O_WRONLY |
+											  O_CREAT |
+											  O_TRUNC, 0644);
+			if (fd < 0) {
+				ec = std::error_code(errno, std::system_category());
+				return false;
+			}
+			::close(fd);
+			return true;
+		}
+
+		inline bool emptyfile(const std::string& filename) noexcept
+		{
+			std::error_code ec;
+			return emptyfile(filename, ec);
+		}
 
 		inline bool writefile(const std::string& text, const std::string& file) {
 			std::ofstream outfile(file);
