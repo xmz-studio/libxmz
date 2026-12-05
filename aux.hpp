@@ -32,9 +32,27 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <sys/wait.h>
-
+#if defined(__OBJC__) && defined(__APPLE__)
+#import <Foundation/Foundation.h>
+#endif /* defined(__OBJC__) && defined(__APPLE__) */
 namespace xmz {
     namespace aux {
+#if defined(__OBJC__) && defined(__APPLE__)
+		namespace objc {
+			inline NSString *to_NSString(const std::string &s)
+			{ return [NSString stringWithUTF8String:s.c_str()]; }
+
+			inline constexpr auto& to_nsstr = to_NSString;
+			inline std::string to_string(NSString *s)
+			{
+				if (!s) return {};
+				const char *utf8 = [s UTF8String];
+				return utf8 ? std::string(utf8) : std::string();
+			}
+			inline constexpr auto& to_str = to_string;
+
+		} /* namespace objc */
+#endif /* defined(__OBJC__) && defined(__APPLE__) */
         inline long long get_file_size(const std::string& path) { try { return std::filesystem::file_size(path); } catch (const std::filesystem::filesystem_error& e) { return -1; } }
 
         inline bool exist(const char *path) {
