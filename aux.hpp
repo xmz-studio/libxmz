@@ -145,7 +145,6 @@ namespace xmz::aux {
 	{
 		struct stat st;
 		int r = _::stat_ec(path, st, ::stat, ec);
-		if (r == -2) return false;
 		return r == 0;
 	}
 
@@ -153,38 +152,22 @@ namespace xmz::aux {
 	{
 		struct stat st;
 		int r = _::stat_ec(path, st, ::stat, ec);
-		if (r != 0) return false;
-		if (!S_ISDIR(st.st_mode)) {
-			ec = std::make_error_code(std::errc::not_a_directory);
-			return false;
-		}
-		return true;
+		return r == 0 && S_ISDIR(st.st_mode);
 	}
 
 	inline bool is_file(std::string_view path, std::error_code& ec) noexcept
 	{
 		struct stat st;
 		int r = _::stat_ec(path, st, ::stat, ec);
-		if (r != 0) return false;
-		if (!S_ISREG(st.st_mode)) {
-			ec = std::make_error_code(std::errc::not_a_regular_file);
-			return false;
-		}
-		return true;
+		return r == 0 && S_ISREG(st.st_mode);
 	}
 
 	inline bool is_link(std::string_view path, std::error_code& ec) noexcept
 	{
 		struct stat st;
 		int r = _::stat_ec(path, st, ::lstat, ec);
-		if (r != 0) return false;
-		if (!S_ISLNK(st.st_mode)) {
-			ec = std::make_error_code(std::errc::not_a_symlink);
-			return false;
-		}
-		return true;
+		return r == 0 && S_ISLNK(st.st_mode);
 	}
-
 	inline std::string resolveln(std::string_view path,
 								 std::error_code& ec) noexcept
 	{
