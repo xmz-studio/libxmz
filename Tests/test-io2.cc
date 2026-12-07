@@ -8,15 +8,7 @@
 #include <string>
 #include <cerrno>
 
-static int fails = 0;
-#define CHECK(cond,msg)						\
-do {										\
-	if(!(cond)) {							\
-		fprintf(stderr,"[FAIL] %s\n",msg);	\
-		fails++;							\
-	} else									\
-		fprintf(stderr,"[PASS] %s\n",msg);	\
-} while(0)
+#include "check.h"
 
 static void t_nonblock()
 {
@@ -38,10 +30,10 @@ static void t_no_hang()
     auto buf = xmz::io::get_buffer(fds[1]);
     bool ok = buf->write_all(big.data(), big.size(), 100); /* the timeout is 100 milliseconds. The test is whether it will get stuck. */
     int after = fcntl(fds[1], F_GETFL, 0) & O_NONBLOCK;
-    CHECK(true, "write_all returned (did not hang)");
-    CHECK(before == after, "write_all must restore fd O_NONBLOCK flag");
-    CHECK(ok == false, "write_all into full pipe should report failure");
-    fprintf(stderr, "  (ok=%d bytes_written=%zu/300000)\n", ok, buf->bytes_written());
+	CHECK(before == after, "write_all must restore fd O_NONBLOCK flag");
+	CHECK(ok == false, "write_all into full pipe should report failure");
+	fprintf(stderr, "  (ok=%d bytes_written=%zu/300000)\n",
+			ok, buf->bytes_written());
     ::close(fds[0]); ::close(fds[1]);
 }
 
@@ -49,7 +41,7 @@ int main()
 {
     t_nonblock();
     t_no_hang();
-    fprintf(stderr, "%s (failures=%d)\n", fails ? "[FAIL]" : "[PASS]", fails);
-    return fails ? 1 : 0;
+    fprintf(stderr, "%d passed, %d failed\n", g_passes, g_fails);
+    return g_fails ? 1 : 0;
 }
 
