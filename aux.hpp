@@ -98,18 +98,28 @@ namespace xmz {
         template<typename T>
         inline bool path_exist(const T& path) { return exist(path); }
 
-        inline std::string resolve_path(const std::string& path) {
+        inline std::string resolveln(const std::string& path)
+        {
             char resolved_path[PATH_MAX];
-            if (realpath(path.c_str(), resolved_path) != nullptr) {
+            if (realpath(path.c_str(), resolved_path) != nullptr)
                 return std::string(resolved_path);
-            }
             return path;
         }
 
-        inline std::string resolve_path(const char* path) { return resolve_path(std::string(path)); }
+        inline std::string resolveln(const char *path)
+        { return resolveln(path); }
+
+        __attribute__((deprecated)) inline std::string
+        resolve_path(const std::string& path)
+        { return resolveln(path); }
+
+        __attribute__((deprecated)) inline std::string
+        resolve_path(const char* path) { return resolve_path(std::string(path)); }
 
         template<typename T>
-        inline std::string parselink(const T& path) { return resolve_path(path); }
+        __attribute__((deprecated)) inline std::string
+        parselink(const T& path) { return resolve_path(path); }
+
     } /* namespace aux */
 } /* namespace xmz */
 #endif /* LIBXMZ_AUX_HPP */
