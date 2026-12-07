@@ -27,14 +27,10 @@
 #include <mutex>
 #include <unordered_map>
 #include <memory>
-#include <algorithm>
-#include <array>
-#include <atomic>
-#include <vector>
+#include <stddef.h>
 #include <fcntl.h>
 #include <sys/select.h>
 #include <sys/time.h>
-#include <chrono>
 #include <type_traits>
 
 #if __cplusplus >= 202002L && __has_include(<format>)
@@ -54,9 +50,9 @@
 
 namespace xmz {
 	namespace io {
-		inline constexpr int stdin	= 0;
-		inline constexpr int stdout	= 1;
-		inline constexpr int stderr	= 2;
+		inline constexpr int fin	= 0;
+		inline constexpr int fout	= 1;
+		inline constexpr int ferr	= 2;
 #if defined(LIBXMZ_IO_NO_AUTO_SPACE) && (LIBXMZ_IO_NO_AUTO_SPACE)
 		inline constexpr bool no_auto_space = true;
 #else
