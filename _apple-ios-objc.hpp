@@ -24,36 +24,36 @@
 #import <UIKit/UIKit.h>
 
 namespace xmz::ios {
-	namespace objc::alert::_ {
-		/*
-		* Accept any button configuration
-		* titles: button title array
-		* cancelIndex: Which button is Cancel style (-1 means none)
-		* completion: callback, the parameter is the index of the clicked button
-		*/
-		inline void
-		present(UIViewController* vc, NSString* title, NSString* message,
-				NSArray<NSString*>* titles, NSInteger cancelIndex,
-				void (^completion)(NSInteger index))
-		{
-			UIAlertController* alert = [UIAlertController alertControllerWithTitle:title
-										message:message
-										preferredStyle:UIAlertControllerStyleAlert];
-			for (NSInteger i = 0; i < (NSInteger)titles.count; ++i) {
-				UIAlertActionStyle style = (i == cancelIndex) ? UIAlertActionStyleCancel : UIAlertActionStyleDefault;
-				UIAlertAction* action = [UIAlertAction actionWithTitle:titles[i]
-										 style:style
-										 handler:^(UIAlertAction* a) {
-											 if (completion) completion(i);
-										 }];
-				[alert addAction:action];
-			}
-			[vc presentViewController:alert animated:YES completion:nil];
-		}
-	} /* namespace objc::alert::_ */
-} /* namespace xmz */
+namespace objc::alert::_ {
+/*
+ * Accept any button configuration
+ * titles: button title array
+ * cancelIndex: Which button is Cancel style (-1 means none)
+ * completion: callback, the parameter is the index of the clicked button
+ */
+inline void present(UIViewController *vc, NSString *title, NSString *message,
+                    NSArray<NSString *> *titles, NSInteger cancelIndex,
+                    void (^completion)(NSInteger index)) {
+  UIAlertController *alert =
+      [UIAlertController alertControllerWithTitle:title
+                                          message:message
+                                   preferredStyle:UIAlertControllerStyleAlert];
+  for (NSInteger i = 0; i < (NSInteger)titles.count; ++i) {
+    UIAlertActionStyle style = (i == cancelIndex) ? UIAlertActionStyleCancel
+                                                  : UIAlertActionStyleDefault;
+    UIAlertAction *action = [UIAlertAction actionWithTitle:titles[i]
+                                                     style:style
+                                                   handler:^(UIAlertAction *a) {
+                                                     if (completion)
+                                                       completion(i);
+                                                   }];
+    [alert addAction:action];
+  }
+  [vc presentViewController:alert animated:YES completion:nil];
+}
+} /* namespace objc::alert::_ */
+} // namespace xmz::ios
 #else
 #error "only apple platform and use objc/objc++ code, only then can it be used"
 #endif /* __OBJC__ && __APPLE__ */
 #endif /* _LIBXMZ_IOS_APPLE_OBJC_HPP */
-

@@ -1,9 +1,8 @@
 #include <libxmz/io.hpp>
 
-int main()
-{
-    xmz::println("hello, this println");
-    xmz::fprintln(1, "hello, this fprintln out");
-    xmz::fprintln(2, "hello, this fprintln err");
-    return 0;
+int main() {
+  xmz::println("hello, this println");
+  xmz::fprintln(1, "hello, this fprintln out");
+  xmz::fprintln(2, "hello, this fprintln err");
+  return 0;
 }
