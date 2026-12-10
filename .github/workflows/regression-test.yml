@@ -27,10 +27,6 @@ jobs:
         std: [c++17, c++20, c++23]
     steps:
       - uses: actions/checkout@v4
-      - name: Install deps
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y g++ clang
       - name: Run regression tests
         env:
           CXX: ${{ matrix.cxx }}
@@ -70,7 +66,7 @@ jobs:
       - name: Compile Apple-related (syntax only)
         run: |
           mkdir -p build/inc
-          ln -s "$PWD" build/inc/libxmz
+          ln -sf "$PWD" build/inc/libxmz
           SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
           for f in Tests/test-a.mm \
                    Tests/webapp/main.mm \
