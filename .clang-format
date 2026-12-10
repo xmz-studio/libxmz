@@ -25,7 +25,7 @@ BraceWrapping:
   IndentBraces:          false
   SplitEmptyFunction:    false
   SplitEmptyRecord:      false
-AllowShortFunctionsOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: None
 AllowShortBlocksOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
@@ -33,7 +33,7 @@ AllowShortCaseLabelsOnASingleLine: false
 AllowShortLambdasOnASingleLine: All
 AllowShortEnumsOnASingleLine: false
 AccessModifierOffset: 0
-IndentAccessModifiers: false
+IndentAccessModifiers: true
 PointerAlignment: Right
 DerivePointerAlignment: false
 SpaceAfterCStyleCast: false
@@ -118,7 +118,6 @@ BraceWrapping:
   IndentBraces:          false
   SplitEmptyFunction:    false
   SplitEmptyRecord:      false
-AllowShortFunctionsOnASingleLine: Empty
 AllowShortBlocksOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
@@ -126,7 +125,7 @@ AllowShortCaseLabelsOnASingleLine: false
 AllowShortLambdasOnASingleLine: All
 AllowShortEnumsOnASingleLine: false
 AccessModifierOffset: 0
-IndentAccessModifiers: false
+IndentAccessModifiers: true
 PointerAlignment: Right
 DerivePointerAlignment: false
 SpaceAfterCStyleCast: false
@@ -190,3 +189,4 @@ ObjCSpaceBeforeProtocolList: true
 ObjCBinPackProtocolList: Never
 ObjCBreakBeforeNestedBlockParam: true
 AllowShortFunctionsOnASingleLine: None
+

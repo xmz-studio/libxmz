@@ -63,9 +63,9 @@ namespace xmz::cmd {
 
 	struct command_result
 	{
-		int exit_code;
-		std::string stdout_output;
-		std::string stderr_output;
+			int exit_code;
+			std::string stdout_output;
+			std::string stderr_output;
 	};
 
 	// execute shell and capture output

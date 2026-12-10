@@ -170,18 +170,19 @@ namespace xmz {
 		namespace findtext {
 			struct findresult
 			{
-				bool found = false;
-				int line_number = 0;
-				std::string line_content;
-				int word_count = 0;
-				findresult() = default;
+					bool found = false;
+					int line_number = 0;
+					std::string line_content;
+					int word_count = 0;
+					findresult() = default;
 
-				findresult(const std::string &file,
-				           const std::string &keyword,
-				           bool fm)
-				{
-					*this = xmz::fs::_::findtext::findresult(file, keyword, fm);
-				}
+					findresult(const std::string &file,
+					           const std::string &keyword,
+					           bool fm)
+					{
+						*this =
+						    xmz::fs::_::findtext::findresult(file, keyword, fm);
+					}
 			};
 
 			inline findresult findtext(const std::string &file,

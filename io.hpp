@@ -63,14 +63,14 @@ namespace xmz {
 		class io_error : public std::system_error
 		{
 			public:
-			explicit io_error(const std::string &message)
-			    : std::system_error(errno, std::generic_category(), message)
-			{}
+				explicit io_error(const std::string &message)
+				    : std::system_error(errno, std::generic_category(), message)
+				{}
 
-			explicit io_error(int error_code, const std::string &message)
-			    : std::system_error(
-			          error_code, std::generic_category(), message)
-			{}
+				explicit io_error(int error_code, const std::string &message)
+				    : std::system_error(
+				          error_code, std::generic_category(), message)
+				{}
 		};
 
 		inline constexpr size_t LINEAR_BUFFER_SIZE = 4096;
@@ -81,354 +81,358 @@ namespace xmz {
 		class scoped_nonblock
 		{
 			public:
-			explicit scoped_nonblock(int fd)
-			    : fd_(fd),
-			      old_(-1),
-			      changed_(false)
-			{
-				old_ = ::fcntl(fd_, F_GETFL, 0);
-				if (old_ != -1 && !(old_ & O_NONBLOCK)) {
-					if (::fcntl(fd_, F_SETFL, old_ | O_NONBLOCK) != -1)
-						changed_ = true;
+				explicit scoped_nonblock(int fd)
+				    : fd_(fd),
+				      old_(-1),
+				      changed_(false)
+				{
+					old_ = ::fcntl(fd_, F_GETFL, 0);
+					if (old_ != -1 && !(old_ & O_NONBLOCK)) {
+						if (::fcntl(fd_, F_SETFL, old_ | O_NONBLOCK) != -1)
+							changed_ = true;
+					}
 				}
-			}
 
-			~scoped_nonblock()
-			{
-				if (changed_ && old_ != -1)
-					::fcntl(fd_, F_SETFL, old_);
-			}
+				~scoped_nonblock()
+				{
+					if (changed_ && old_ != -1)
+						::fcntl(fd_, F_SETFL, old_);
+				}
 
-			scoped_nonblock(const scoped_nonblock &) = delete;
-			scoped_nonblock &operator=(const scoped_nonblock &) = delete;
+				scoped_nonblock(const scoped_nonblock &) = delete;
+				scoped_nonblock &operator=(const scoped_nonblock &) = delete;
 			private:
-			int fd_;
-			int old_;
-			bool changed_;
+				int fd_;
+				int old_;
+				bool changed_;
 		};
 
 		class fd_buffer
 		{
 			public:
-			explicit fd_buffer(int f, size_t cap = LINEAR_BUFFER_SIZE)
-			    : fd_(f),
-			      closed_(false),
-			      cap_(f == 2 ? 1 : cap)
-			{
-				if (fd_ < 0)
-					throw io_error("Invalid file descriptor");
-				if (::fcntl(fd_, F_GETFL, 0) == -1)
-					throw io_error("Failed to get fd flags");
-				if (cap_ == 0)
-					cap_ = LINEAR_BUFFER_SIZE;
-				buf_.reserve(cap_);
-			}
-
-			~fd_buffer()
-			{
-				try {
-					flush(DEFAULT_FLUSH_TIMEOUT_MS);
-				} catch (...) {}
-				if (fd_ > 2 && !closed_)
-					::close(fd_);
-			}
-
-			fd_buffer(const fd_buffer &) = delete;
-			fd_buffer &operator=(const fd_buffer &) = delete;
-
-			bool write_all(const void *data,
-			               size_t count,
-			               int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
-			{
-				if (count == 0)
-					return true;
-				if (closed_)
-					throw io_error("File descriptor is closed");
-				if (!data)
-					throw io_error("null buffer pointer");
-
-				std::lock_guard<std::mutex> lk(mtx_);
-				return write_locked(
-				    static_cast<const char *>(data), count, timeout_ms);
-			}
-
-			void write_string(const std::string &s,
-			                  int t = DEFAULT_FLUSH_TIMEOUT_MS)
-			{
-				write_all(s.data(), s.size(), t);
-			}
-
-			void write_cstr(const char *s, int t = DEFAULT_FLUSH_TIMEOUT_MS)
-			{
-				if (!s)
-					throw io_error("null string pointer");
-				write_all(s, ::strlen(s), t);
-			}
-
-			bool flush(int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
-			{
-				std::lock_guard<std::mutex> lk(mtx_);
-				return flush_locked(timeout_ms);
-			}
-
-			void flush_force(int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
-			{
-				std::lock_guard<std::mutex> lk(mtx_);
-				/* bounded retries: a permanently unwritable fd must not spin forever */
-				for (int i = 0; i < MAX_FLUSH_RETRIES; ++i) {
-					if (flush_locked(timeout_ms))
-						return;
+				explicit fd_buffer(int f, size_t cap = LINEAR_BUFFER_SIZE)
+				    : fd_(f),
+				      closed_(false),
+				      cap_(f == 2 ? 1 : cap)
+				{
+					if (fd_ < 0)
+						throw io_error("Invalid file descriptor");
+					if (::fcntl(fd_, F_GETFL, 0) == -1)
+						throw io_error("Failed to get fd flags");
+					if (cap_ == 0)
+						cap_ = LINEAR_BUFFER_SIZE;
+					buf_.reserve(cap_);
 				}
-			}
 
-			size_t buffer_size() const
-			{
-				return buf_.size();
-			}
+				~fd_buffer()
+				{
+					try {
+						flush(DEFAULT_FLUSH_TIMEOUT_MS);
+					} catch (...) {}
+					if (fd_ > 2 && !closed_)
+						::close(fd_);
+				}
 
-			bool buffer_empty() const
-			{
-				return buf_.empty();
-			}
+				fd_buffer(const fd_buffer &) = delete;
+				fd_buffer &operator=(const fd_buffer &) = delete;
 
-			size_t bytes_written() const
-			{
-				return total_written_;
-			}
+				bool write_all(const void *data,
+				               size_t count,
+				               int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
+				{
+					if (count == 0)
+						return true;
+					if (closed_)
+						throw io_error("File descriptor is closed");
+					if (!data)
+						throw io_error("null buffer pointer");
 
-			int get_fd() const
-			{
-				return fd_;
-			}
+					std::lock_guard<std::mutex> lk(mtx_);
+					return write_locked(
+					    static_cast<const char *>(data), count, timeout_ms);
+				}
 
-			bool is_closed() const
-			{
-				return closed_;
-			}
+				void write_string(const std::string &s,
+				                  int t = DEFAULT_FLUSH_TIMEOUT_MS)
+				{
+					write_all(s.data(), s.size(), t);
+				}
 
-			void close_fd()
-			{
-				std::lock_guard<std::mutex> lk(mtx_);
-				if (closed_)
-					return;
-				try {
-					flush_locked(DEFAULT_FLUSH_TIMEOUT_MS);
-				} catch (...) {}
-				if (fd_ > 2)
-					::close(fd_);
-				closed_ = true;
-			}
+				void write_cstr(const char *s, int t = DEFAULT_FLUSH_TIMEOUT_MS)
+				{
+					if (!s)
+						throw io_error("null string pointer");
+					write_all(s, ::strlen(s), t);
+				}
 
-			void add_ref() {}
+				bool flush(int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
+				{
+					std::lock_guard<std::mutex> lk(mtx_);
+					return flush_locked(timeout_ms);
+				}
 
-			void release_ref() {}
+				void flush_force(int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
+				{
+					std::lock_guard<std::mutex> lk(mtx_);
+					/* bounded retries: a permanently unwritable fd must not spin forever */
+					for (int i = 0; i < MAX_FLUSH_RETRIES; ++i) {
+						if (flush_locked(timeout_ms))
+							return;
+					}
+				}
+
+				size_t buffer_size() const
+				{
+					return buf_.size();
+				}
+
+				bool buffer_empty() const
+				{
+					return buf_.empty();
+				}
+
+				size_t bytes_written() const
+				{
+					return total_written_;
+				}
+
+				int get_fd() const
+				{
+					return fd_;
+				}
+
+				bool is_closed() const
+				{
+					return closed_;
+				}
+
+				void close_fd()
+				{
+					std::lock_guard<std::mutex> lk(mtx_);
+					if (closed_)
+						return;
+					try {
+						flush_locked(DEFAULT_FLUSH_TIMEOUT_MS);
+					} catch (...) {}
+					if (fd_ > 2)
+						::close(fd_);
+					closed_ = true;
+				}
+
+				void add_ref()
+				{}
+
+				void release_ref()
+				{}
 			private:
-			using clock = std::chrono::steady_clock;
-			using millis = std::chrono::milliseconds;
+				using clock = std::chrono::steady_clock;
+				using millis = std::chrono::milliseconds;
 
-			static int remaining_ms(const clock::time_point &deadline)
-			{
-				auto now = clock::now();
-				if (now >= deadline)
-					return 0;
-				auto d = std::chrono::duration_cast<millis>(deadline - now);
-				long long ms = d.count();
-				if (ms <= 0)
-					return 1;
-				return static_cast<int>(ms);
-			}
+				static int remaining_ms(const clock::time_point &deadline)
+				{
+					auto now = clock::now();
+					if (now >= deadline)
+						return 0;
+					auto d = std::chrono::duration_cast<millis>(deadline - now);
+					long long ms = d.count();
+					if (ms <= 0)
+						return 1;
+					return static_cast<int>(ms);
+				}
 
-			bool write_locked(const char *p, size_t n, int timeout_ms)
-			{
-				if (n >= cap_) {
+				bool write_locked(const char *p, size_t n, int timeout_ms)
+				{
+					if (n >= cap_) {
+						if (!flush_locked(timeout_ms))
+							return false;
+						return write_all_raw(p, n, timeout_ms);
+					}
+
+					size_t space = cap_ - buf_.size();
+					if (n <= space) {
+						buf_.insert(buf_.end(), p, p + n);
+						return true;
+					}
+
 					if (!flush_locked(timeout_ms))
 						return false;
-					return write_all_raw(p, n, timeout_ms);
-				}
-
-				size_t space = cap_ - buf_.size();
-				if (n <= space) {
 					buf_.insert(buf_.end(), p, p + n);
 					return true;
 				}
 
-				if (!flush_locked(timeout_ms))
-					return false;
-				buf_.insert(buf_.end(), p, p + n);
-				return true;
-			}
+				bool flush_locked(int timeout_ms)
+				{
+					if (buf_.empty())
+						return true;
 
-			bool flush_locked(int timeout_ms)
-			{
-				if (buf_.empty())
+					/* force non-blocking mode on this fd so that a full pipe returns EAGAIN instead of blocking the thread forever */
+					/* flags are restored on scope exit */
+					scoped_nonblock nb(fd_);
+					auto deadline = clock::now() + millis(timeout_ms);
+					size_t off = 0;
+					while (off < buf_.size()) {
+						ssize_t w =
+						    ::write(fd_, buf_.data() + off, buf_.size() - off);
+						if (w > 0) {
+							off += static_cast<size_t>(w);
+							total_written_ += static_cast<size_t>(w);
+							continue;
+						}
+						if (w < 0 && errno == EINTR)
+							continue;
+						if (w < 0 &&
+						    (errno == EAGAIN || errno == EWOULDBLOCK)) {
+							int remain = remaining_ms(deadline);
+							if (remain <= 0) {
+								buf_.erase(buf_.begin(), buf_.begin() + off);
+								return false;
+							}
+							if (!wait_writable(remain)) {
+								buf_.erase(buf_.begin(), buf_.begin() + off);
+								return false;
+							}
+							continue;
+						}
+						buf_.erase(buf_.begin(), buf_.begin() + off);
+						return false;
+					}
+
+					buf_.clear();
 					return true;
-
-				/* force non-blocking mode on this fd so that a full pipe returns EAGAIN instead of blocking the thread forever */
-				/* flags are restored on scope exit */
-				scoped_nonblock nb(fd_);
-				auto deadline = clock::now() + millis(timeout_ms);
-				size_t off = 0;
-				while (off < buf_.size()) {
-					ssize_t w =
-					    ::write(fd_, buf_.data() + off, buf_.size() - off);
-					if (w > 0) {
-						off += static_cast<size_t>(w);
-						total_written_ += static_cast<size_t>(w);
-						continue;
-					}
-					if (w < 0 && errno == EINTR)
-						continue;
-					if (w < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
-						int remain = remaining_ms(deadline);
-						if (remain <= 0) {
-							buf_.erase(buf_.begin(), buf_.begin() + off);
-							return false;
-						}
-						if (!wait_writable(remain)) {
-							buf_.erase(buf_.begin(), buf_.begin() + off);
-							return false;
-						}
-						continue;
-					}
-					buf_.erase(buf_.begin(), buf_.begin() + off);
-					return false;
 				}
 
-				buf_.clear();
-				return true;
-			}
-
-			bool write_all_raw(const char *p, size_t count, int timeout_ms)
-			{
-				scoped_nonblock nb(fd_);
-				auto deadline = clock::now() + millis(timeout_ms);
-				size_t off = 0;
-				while (off < count) {
-					ssize_t w = ::write(fd_, p + off, count - off);
-					if (w > 0) {
-						off += static_cast<size_t>(w);
-						total_written_ += static_cast<size_t>(w);
-						continue;
+				bool write_all_raw(const char *p, size_t count, int timeout_ms)
+				{
+					scoped_nonblock nb(fd_);
+					auto deadline = clock::now() + millis(timeout_ms);
+					size_t off = 0;
+					while (off < count) {
+						ssize_t w = ::write(fd_, p + off, count - off);
+						if (w > 0) {
+							off += static_cast<size_t>(w);
+							total_written_ += static_cast<size_t>(w);
+							continue;
+						}
+						if (w < 0 && errno == EINTR)
+							continue;
+						if (w < 0 &&
+						    (errno == EAGAIN || errno == EWOULDBLOCK)) {
+							int remain = remaining_ms(deadline);
+							if (remain <= 0)
+								return false;
+							if (!wait_writable(remain))
+								return false;
+							continue;
+						}
+						return false;
 					}
-					if (w < 0 && errno == EINTR)
-						continue;
-					if (w < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
-						int remain = remaining_ms(deadline);
-						if (remain <= 0)
-							return false;
-						if (!wait_writable(remain))
-							return false;
-						continue;
-					}
-					return false;
+					return true;
 				}
-				return true;
-			}
 
-			bool wait_writable(int timeout_ms)
-			{
-				if (timeout_ms <= 0)
-					return false;
+				bool wait_writable(int timeout_ms)
+				{
+					if (timeout_ms <= 0)
+						return false;
 
-				struct pollfd pfd
-				{};
+					struct pollfd pfd
+					{};
 
-				pfd.fd = fd_;
-				pfd.events = POLLOUT;
-				int r;
-				do
-					r = ::poll(&pfd, 1, timeout_ms);
-				while (r < 0 && errno == EINTR);
-				return r > 0 && (pfd.revents & POLLOUT);
-			}
+					pfd.fd = fd_;
+					pfd.events = POLLOUT;
+					int r;
+					do
+						r = ::poll(&pfd, 1, timeout_ms);
+					while (r < 0 && errno == EINTR);
+					return r > 0 && (pfd.revents & POLLOUT);
+				}
 
-			int fd_;
-			bool closed_;
-			size_t cap_;
+				int fd_;
+				bool closed_;
+				size_t cap_;
 
-			mutable std::mutex mtx_;
-			std::vector<char> buf_;
-			size_t total_written_ = 0;
+				mutable std::mutex mtx_;
+				std::vector<char> buf_;
+				size_t total_written_ = 0;
 		};
 
 		class buffer_manager
 		{
 			public:
-			static buffer_manager &instance()
-			{
-				static buffer_manager inst;
-				return inst;
-			}
+				static buffer_manager &instance()
+				{
+					static buffer_manager inst;
+					return inst;
+				}
 
-			std::shared_ptr<fd_buffer> get_buffer(int fd)
-			{
-				std::lock_guard<std::mutex> lk(mtx_);
-				auto it = buffers_.find(fd);
-				if (it != buffers_.end() && !it->second->is_closed())
-					return it->second;
-				auto b = std::make_shared<fd_buffer>(fd);
-				buffers_[fd] = b;
-				return b;
-			}
-
-			bool flush_fd(int fd, int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
-			{
-				std::shared_ptr<fd_buffer> b;
+				std::shared_ptr<fd_buffer> get_buffer(int fd)
 				{
 					std::lock_guard<std::mutex> lk(mtx_);
 					auto it = buffers_.find(fd);
-					if (it == buffers_.end())
-						return true;
-					b = it->second;
+					if (it != buffers_.end() && !it->second->is_closed())
+						return it->second;
+					auto b = std::make_shared<fd_buffer>(fd);
+					buffers_[fd] = b;
+					return b;
 				}
-				return b->flush(timeout_ms);
-			}
 
-			void flush_all(int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
-			{
-				std::vector<std::shared_ptr<fd_buffer>> snapshot;
+				bool flush_fd(int fd, int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
 				{
-					std::lock_guard<std::mutex> lk(mtx_);
-					snapshot.reserve(buffers_.size());
-					for (auto &kv : buffers_)
-						snapshot.push_back(kv.second);
+					std::shared_ptr<fd_buffer> b;
+					{
+						std::lock_guard<std::mutex> lk(mtx_);
+						auto it = buffers_.find(fd);
+						if (it == buffers_.end())
+							return true;
+						b = it->second;
+					}
+					return b->flush(timeout_ms);
 				}
-				for (auto &b : snapshot)
-					b->flush(timeout_ms);
-			}
 
-			void close_fd(int fd)
-			{
-				std::shared_ptr<fd_buffer> b;
+				void flush_all(int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
 				{
-					std::lock_guard<std::mutex> lk(mtx_);
-					auto it = buffers_.find(fd);
-					if (it == buffers_.end())
-						return;
-					b = it->second;
-					buffers_.erase(it);
+					std::vector<std::shared_ptr<fd_buffer>> snapshot;
+					{
+						std::lock_guard<std::mutex> lk(mtx_);
+						snapshot.reserve(buffers_.size());
+						for (auto &kv : buffers_)
+							snapshot.push_back(kv.second);
+					}
+					for (auto &b : snapshot)
+						b->flush(timeout_ms);
 				}
-				b->close_fd();
-			}
 
-			~buffer_manager()
-			{
-				std::vector<std::shared_ptr<fd_buffer>> snapshot;
+				void close_fd(int fd)
 				{
-					std::lock_guard<std::mutex> lk(mtx_);
-					snapshot.reserve(buffers_.size());
-					for (auto &kv : buffers_)
-						snapshot.push_back(kv.second);
+					std::shared_ptr<fd_buffer> b;
+					{
+						std::lock_guard<std::mutex> lk(mtx_);
+						auto it = buffers_.find(fd);
+						if (it == buffers_.end())
+							return;
+						b = it->second;
+						buffers_.erase(it);
+					}
+					b->close_fd();
 				}
-				for (auto &b : snapshot)
-					b->flush();
-			}
+
+				~buffer_manager()
+				{
+					std::vector<std::shared_ptr<fd_buffer>> snapshot;
+					{
+						std::lock_guard<std::mutex> lk(mtx_);
+						snapshot.reserve(buffers_.size());
+						for (auto &kv : buffers_)
+							snapshot.push_back(kv.second);
+					}
+					for (auto &b : snapshot)
+						b->flush();
+				}
 			private:
-			buffer_manager() = default;
-			buffer_manager(const buffer_manager &) = delete;
-			buffer_manager &operator=(const buffer_manager &) = delete;
-			std::mutex mtx_;
-			std::unordered_map<int, std::shared_ptr<fd_buffer>> buffers_;
+				buffer_manager() = default;
+				buffer_manager(const buffer_manager &) = delete;
+				buffer_manager &operator=(const buffer_manager &) = delete;
+				std::mutex mtx_;
+				std::unordered_map<int, std::shared_ptr<fd_buffer>> buffers_;
 		};
 
 		inline std::shared_ptr<fd_buffer> get_buffer(int fd)
@@ -540,9 +544,11 @@ namespace xmz {
 		struct is_string_like<char[N]> : std::true_type
 		{};
 
-		inline void print() {}
+		inline void print()
+		{}
 
-		inline void perr() {}
+		inline void perr()
+		{}
 
 		inline void fprint(int fd)
 		{
@@ -635,63 +641,63 @@ namespace xmz {
 		class scoped_fd
 		{
 			public:
-			explicit scoped_fd(int f)
-			    : fd_(f)
-			{
-				if (fd_ < 0)
-					throw io_error("Invalid file descriptor");
-			}
+				explicit scoped_fd(int f)
+				    : fd_(f)
+				{
+					if (fd_ < 0)
+						throw io_error("Invalid file descriptor");
+				}
 
-			~scoped_fd()
-			{
-				try {
-					if (fd_ >= 0)
-						close_fd(fd_);
-				} catch (...) {}
-			}
+				~scoped_fd()
+				{
+					try {
+						if (fd_ >= 0)
+							close_fd(fd_);
+					} catch (...) {}
+				}
 
-			scoped_fd(const scoped_fd &) = delete;
-			scoped_fd &operator=(const scoped_fd &) = delete;
+				scoped_fd(const scoped_fd &) = delete;
+				scoped_fd &operator=(const scoped_fd &) = delete;
 
-			scoped_fd(scoped_fd &&other) noexcept
-			    : fd_(other.fd_)
-			{
-				other.fd_ = -1;
-			}
-
-			scoped_fd &operator=(scoped_fd &&other) noexcept
-			{
-				if (this != &other) {
-					if (fd_ >= 0)
-						close_fd(fd_);
-					fd_ = other.fd_;
+				scoped_fd(scoped_fd &&other) noexcept
+				    : fd_(other.fd_)
+				{
 					other.fd_ = -1;
 				}
-				return *this;
-			}
 
-			int get() const
-			{
-				return fd_;
-			}
-
-			operator int() const
-			{
-				return fd_;
-			}
-
-			void reset(int new_fd = -1)
-			{
-				if (fd_ >= 0)
-					close_fd(fd_);
-				if (new_fd < 0) {
-					fd_ = -1;
-					throw io_error("Invalid file descriptor");
+				scoped_fd &operator=(scoped_fd &&other) noexcept
+				{
+					if (this != &other) {
+						if (fd_ >= 0)
+							close_fd(fd_);
+						fd_ = other.fd_;
+						other.fd_ = -1;
+					}
+					return *this;
 				}
-				fd_ = new_fd;
-			}
+
+				int get() const
+				{
+					return fd_;
+				}
+
+				operator int() const
+				{
+					return fd_;
+				}
+
+				void reset(int new_fd = -1)
+				{
+					if (fd_ >= 0)
+						close_fd(fd_);
+					if (new_fd < 0) {
+						fd_ = -1;
+						throw io_error("Invalid file descriptor");
+					}
+					fd_ = new_fd;
+				}
 			private:
-			int fd_;
+				int fd_;
 		};
 	} /* namespace io */
 
