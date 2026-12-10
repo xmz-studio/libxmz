@@ -1,12 +1,12 @@
 // test-io2.cc
-#include <libxmz/io.hpp>
 #include <cerrno>
 #include <cstdio>
 #include <cstring>
 #include <fcntl.h>
 #include <string>
-#include <sys/select.h>
 #include <unistd.h>
+#include <libxmz/io.hpp>
+#include <sys/select.h>
 
 #include "check.h"
 

@@ -1,7 +1,7 @@
+#include <string>
 #include <libxmz/aux.hpp>
 #include <libxmz/fs.hpp>
 #include <libxmz/io.hpp>
-#include <string>
 
 int main()
 {

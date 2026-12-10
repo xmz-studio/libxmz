@@ -20,10 +20,10 @@
 #ifndef LIBXMZ_IOS_APPLE_OBJC_HPP
 #define LIBXMZ_IOS_APPLE_OBJC_HPP
 #if defined(__OBJC__) && defined(__APPLE__)
+#include <string>
 #import <libxmz/_apple-ios-objc.hpp>
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
-#include <string>
 
 namespace xmz::ios {
 	namespace objc::ui {

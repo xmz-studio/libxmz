@@ -1,7 +1,7 @@
 // test-io-auto-space.cc
 #define LIBXMZ_IO_NO_AUTO_SPACE 0
-#include <libxmz/io.hpp>
 #include <string>
+#include <libxmz/io.hpp>
 
 int main()
 {

@@ -29,12 +29,12 @@
 #include <stddef.h>
 #include <string.h>
 #include <string>
-#include <sys/time.h>
 #include <system_error>
 #include <type_traits>
 #include <unistd.h>
 #include <unordered_map>
 #include <vector>
+#include <sys/time.h>
 #if __cplusplus >= 202002L && __has_include(<format>)
 #include <format>
 #ifdef __cpp_lib_format

@@ -24,10 +24,10 @@
 #include <cstring>
 #include <iostream>
 #include <string>
-#include <sys/select.h>
-#include <sys/wait.h>
 #include <unistd.h>
 #include <vector>
+#include <sys/select.h>
+#include <sys/wait.h>
 
 namespace xmz::cmd {
 	namespace _runsh {

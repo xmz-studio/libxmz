@@ -26,11 +26,11 @@
 #include <iostream>
 #include <sstream>
 #include <string>
-#include <sys/stat.h>
 #include <system_error>
 #include <vector>
 #include "_fs.hpp"
 #include "io.hpp"
+#include <sys/stat.h>
 
 namespace xmz {
 	namespace fs {

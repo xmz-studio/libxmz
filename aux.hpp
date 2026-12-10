@@ -26,9 +26,9 @@
 #include <stdlib.h>
 #include <string>
 #include <string_view>
-#include <sys/stat.h>
 #include <system_error>
 #include <unordered_set>
+#include <sys/stat.h>
 #if defined(__OBJC__) && defined(__APPLE__)
 #import <Foundation/Foundation.h>
 #endif
