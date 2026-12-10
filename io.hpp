@@ -20,6 +20,7 @@
 
 #ifndef LIBXMZ_IO_HPP
 #define LIBXMZ_IO_HPP
+#include <chrono>
 #include <errno.h>
 #include <fcntl.h>
 #include <memory>
@@ -75,6 +76,36 @@ namespace xmz {
 		inline constexpr size_t LINEAR_BUFFER_SIZE = 4096;
 		inline constexpr int DEFAULT_FLUSH_TIMEOUT_MS = 100;
 		inline constexpr int MAX_FLUSH_RETRIES = 10;
+
+		/* temporarily set O_NONBLOCK on an fd */
+		class scoped_nonblock
+		{
+			public:
+			explicit scoped_nonblock(int fd)
+			    : fd_(fd),
+			      old_(-1),
+			      changed_(false)
+			{
+				old_ = ::fcntl(fd_, F_GETFL, 0);
+				if (old_ != -1 && !(old_ & O_NONBLOCK)) {
+					if (::fcntl(fd_, F_SETFL, old_ | O_NONBLOCK) != -1)
+						changed_ = true;
+				}
+			}
+
+			~scoped_nonblock()
+			{
+				if (changed_ && old_ != -1)
+					::fcntl(fd_, F_SETFL, old_);
+			}
+
+			scoped_nonblock(const scoped_nonblock &) = delete;
+			scoped_nonblock &operator=(const scoped_nonblock &) = delete;
+			private:
+			int fd_;
+			int old_;
+			bool changed_;
+		};
 
 		class fd_buffer
 		{
@@ -143,8 +174,10 @@ namespace xmz {
 			void flush_force(int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
 			{
 				std::lock_guard<std::mutex> lk(mtx_);
-				while (!flush_locked(
-				    timeout_ms)) { /* continue to retry until empty or fd error */
+				/* bounded retries: a permanently unwritable fd must not spin forever */
+				for (int i = 0; i < MAX_FLUSH_RETRIES; ++i) {
+					if (flush_locked(timeout_ms))
+						return;
 				}
 			}
 
@@ -190,6 +223,21 @@ namespace xmz {
 
 			void release_ref() {}
 			private:
+			using clock = std::chrono::steady_clock;
+			using millis = std::chrono::milliseconds;
+
+			static int remaining_ms(const clock::time_point &deadline)
+			{
+				auto now = clock::now();
+				if (now >= deadline)
+					return 0;
+				auto d = std::chrono::duration_cast<millis>(deadline - now);
+				long long ms = d.count();
+				if (ms <= 0)
+					return 1;
+				return static_cast<int>(ms);
+			}
+
 			bool write_locked(const char *p, size_t n, int timeout_ms)
 			{
 				if (n >= cap_) {
@@ -215,7 +263,10 @@ namespace xmz {
 				if (buf_.empty())
 					return true;
 
-				int retries = 0;
+				/* force non-blocking mode on this fd so that a full pipe returns EAGAIN instead of blocking the thread forever */
+				/* flags are restored on scope exit */
+				scoped_nonblock nb(fd_);
+				auto deadline = clock::now() + millis(timeout_ms);
 				size_t off = 0;
 				while (off < buf_.size()) {
 					ssize_t w =
@@ -223,18 +274,19 @@ namespace xmz {
 					if (w > 0) {
 						off += static_cast<size_t>(w);
 						total_written_ += static_cast<size_t>(w);
-						retries = 0;
 						continue;
 					}
 					if (w < 0 && errno == EINTR)
 						continue;
 					if (w < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
-						if (!wait_writable(timeout_ms)) {
-							if (++retries >= MAX_FLUSH_RETRIES) {
-								buf_.erase(buf_.begin(), buf_.begin() + off);
-								return false;
-							}
-							continue;
+						int remain = remaining_ms(deadline);
+						if (remain <= 0) {
+							buf_.erase(buf_.begin(), buf_.begin() + off);
+							return false;
+						}
+						if (!wait_writable(remain)) {
+							buf_.erase(buf_.begin(), buf_.begin() + off);
+							return false;
 						}
 						continue;
 					}
@@ -248,6 +300,8 @@ namespace xmz {
 
 			bool write_all_raw(const char *p, size_t count, int timeout_ms)
 			{
+				scoped_nonblock nb(fd_);
+				auto deadline = clock::now() + millis(timeout_ms);
 				size_t off = 0;
 				while (off < count) {
 					ssize_t w = ::write(fd_, p + off, count - off);
@@ -259,7 +313,10 @@ namespace xmz {
 					if (w < 0 && errno == EINTR)
 						continue;
 					if (w < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
-						if (!wait_writable(timeout_ms))
+						int remain = remaining_ms(deadline);
+						if (remain <= 0)
+							return false;
+						if (!wait_writable(remain))
 							return false;
 						continue;
 					}
@@ -270,6 +327,9 @@ namespace xmz {
 
 			bool wait_writable(int timeout_ms)
 			{
+				if (timeout_ms <= 0)
+					return false;
+
 				struct pollfd pfd
 				{};
 
