@@ -1,11 +1,11 @@
 // main.mm
-#include "fm.hpp"
-#import <WebKit/WebKit.h>
 #include <libxmz/apple-ios-objc.hpp>
 #include <libxmz/aux.hpp>
 #include <libxmz/crash.hpp>
 #include <libxmz/fs.hpp>
 #include <libxmz/log.hpp>
+#include "fm.hpp"
+#import <WebKit/WebKit.h>
 
 namespace oc = xmz::ios::objc;
 
@@ -15,42 +15,46 @@ namespace oc = xmz::ios::objc;
 @end
 
 @implementation AppDelegate
+
 - (BOOL)application:(UIApplication *)app
-    didFinishLaunchingWithOptions:(NSDictionary *)opts {
-  xmz::crash::init("/var/mobile/Library/Logs/fm.crash.log");
-  xmz::log::info("euid =", (int)geteuid(), "uid =", (int)getuid());
+	didFinishLaunchingWithOptions:(NSDictionary *)opts
+{
+	xmz::crash::init("/var/mobile/Library/Logs/fm.crash.log");
+	xmz::log::info("euid =", (int)geteuid(), "uid =", (int)getuid());
 
-  self.window = oc::make::window();
-  UIViewController *vc = [[UIViewController alloc] init];
-  vc.view.backgroundColor = oc::color::white();
+	self.window = oc::make::window();
+	UIViewController *vc = [[UIViewController alloc] init];
+	vc.view.backgroundColor = oc::color::white();
 
-  WKWebViewConfiguration *cfg = [[WKWebViewConfiguration alloc] init];
-  self.fm = [FMHandler new];
-  [cfg.userContentController addScriptMessageHandler:self.fm name:@"fm"];
+	WKWebViewConfiguration *cfg = [[WKWebViewConfiguration alloc] init];
+	self.fm = [FMHandler new];
+	[cfg.userContentController addScriptMessageHandler:self.fm name:@"fm"];
 
-  WKWebView *web = [[WKWebView alloc] initWithFrame:vc.view.bounds
-                                      configuration:cfg];
-  web.autoresizingMask =
-      UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-  self.fm.web = web;
-  [vc.view addSubview:web];
+	WKWebView *web = [[WKWebView alloc] initWithFrame:vc.view.bounds
+										configuration:cfg];
+	web.autoresizingMask =
+		UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+	self.fm.web = web;
+	[vc.view addSubview:web];
 
-  NSString *path = [[NSBundle mainBundle] pathForResource:@"index"
-                                                   ofType:@"html"
-                                              inDirectory:@"www"];
-  NSURL *fileURL = [NSURL fileURLWithPath:path];
-  [web loadFileURL:fileURL
-      allowingReadAccessToURL:[fileURL URLByDeletingLastPathComponent]];
+	NSString *path = [[NSBundle mainBundle] pathForResource:@"index"
+													 ofType:@"html"
+												inDirectory:@"www"];
+	NSURL *fileURL = [NSURL fileURLWithPath:path];
+	[web loadFileURL:fileURL
+		allowingReadAccessToURL:[fileURL URLByDeletingLastPathComponent]];
 
-  self.window.rootViewController = vc;
-  [self.window makeKeyAndVisible];
-  return YES;
+	self.window.rootViewController = vc;
+	[self.window makeKeyAndVisible];
+	return YES;
 }
+
 @end
 
-int main(int argc, char *argv[]) {
-  @autoreleasepool {
-    return UIApplicationMain(argc, argv, nil,
-                             NSStringFromClass([AppDelegate class]));
-  }
+int main(int argc, char *argv[])
+{
+	@autoreleasepool {
+		return UIApplicationMain(
+			argc, argv, nil, NSStringFromClass([AppDelegate class]));
+	}
 }

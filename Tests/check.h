@@ -23,15 +23,19 @@
 #include <stdio.h>
 inline int g_fails = 0;
 inline int g_passes = 0;
-#define CHECK(cond, msg)                                                       \
-  do {                                                                         \
-    if (!(cond)) {                                                             \
-      fprintf(stderr, "[FAIL] %s:%d: %s (%s)\n", __FILE__, __LINE__, (msg),    \
-              #cond);                                                          \
-      g_fails++;                                                               \
-    } else {                                                                   \
-      fprintf(stderr, "[PASS] %s\n", (msg));                                   \
-      g_passes++;                                                              \
-    }                                                                          \
-  } while (0)
+#define CHECK(cond, msg)                           \
+	do {                                           \
+		if (!(cond)) {                             \
+			fprintf(stderr,                        \
+					"[FAIL] %s:%d: %s (%s)\n",     \
+					__FILE__,                      \
+					__LINE__,                      \
+					(msg),                         \
+					#cond);                        \
+			g_fails++;                             \
+		} else {                                   \
+			fprintf(stderr, "[PASS] %s\n", (msg)); \
+			g_passes++;                            \
+		}                                          \
+	} while (0)
 #endif /* _LIBXMZ_TESTS_CHECK_H */

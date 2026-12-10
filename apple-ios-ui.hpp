@@ -19,7 +19,7 @@
 
 #ifndef LIBXMZ_IOS_UI_HPP
 #define LIBXMZ_IOS_UI_HPP
-#warning                                                                       \
-    "'apple-ios-ui.hpp' has been deprecated: 'apple-ios-objc.hpp' has been included for you, but the backward compatibility of its api cannot be guaranteed."
+#warning \
+	"'apple-ios-ui.hpp' has been deprecated: 'apple-ios-objc.hpp' has been included for you, but the backward compatibility of its api cannot be guaranteed."
 #include "apple-ios-objc.hpp"
 #endif /* LIBXMZ_IOS_UI_HPP */

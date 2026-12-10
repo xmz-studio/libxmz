@@ -20,27 +20,31 @@ std::string mydata = jb + "/opt/libxmz/testapp-a/data";
 @end
 
 @implementation apprun
-- (BOOL)test {
-  if (!xmz::aux::is_dir(mydata))
-    xmz::fs::mkdir(mydata);
-  // test write text
-  if (xmz::fs::writefile({"name: testapp-a",
-                          "bundle: io.github.xmz-team.libxmz.testapp-a",
-                          "version: 0.0.1"},
-                         mydata + "Info.ini")) {
-    xmz::log::debug("write successfully!");
-    return YES;
-  } else {
-    xmz::log::error("write failed!");
-    return NO;
-  }
+
+- (BOOL)test
+{
+	if (!xmz::aux::is_dir(mydata))
+		xmz::fs::mkdir(mydata);
+	// test write text
+	if (xmz::fs::writefile({"name: testapp-a",
+							"bundle: io.github.xmz-team.libxmz.testapp-a",
+							"version: 0.0.1"},
+						   mydata + "Info.ini")) {
+		xmz::log::debug("write successfully!");
+		return YES;
+	} else {
+		xmz::log::error("write failed!");
+		return NO;
+	}
 }
+
 @end
 
-int main(int argc, char *argv[]) {
-  xmz::crash::init_crash_handler(
-      "/var/log/io.github.xmz-team.libxmz.testapp-a.log");
-  apprun *app = [[apprun alloc] init];
-  [app test];
-  return oc::ui::run(argc, argv, [apprun class]);
+int main(int argc, char *argv[])
+{
+	xmz::crash::init_crash_handler(
+		"/var/log/io.github.xmz-team.libxmz.testapp-a.log");
+	apprun *app = [[apprun alloc] init];
+	[app test];
+	return oc::ui::run(argc, argv, [apprun class]);
 }
