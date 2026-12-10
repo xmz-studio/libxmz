@@ -38,25 +38,25 @@ namespace xmz::cmd {
 		};
 
 		inline const char *sh_path[] = {"/var/jb/usr/bin/sh",
-										"/var/jb/bin/sh",
-										"/var/jb/usr/local/bin/sh",
-										"/bin/sh",
-										"/usr/bin/sh",
-										"/usr/local/bin/sh",
-										nullptr};
+		                                "/var/jb/bin/sh",
+		                                "/var/jb/usr/local/bin/sh",
+		                                "/bin/sh",
+		                                "/usr/bin/sh",
+		                                "/usr/local/bin/sh",
+		                                nullptr};
 
 		inline const char *bash_path[] = {"/var/jb/usr/bin/bash",
-										  "/var/jb/bin/bash",
-										  "/var/jb/usr/local/bin/bash",
-										  "/bin/bash",
-										  "/usr/bin/bash",
-										  "/usr/local/bin/bash",
-										  nullptr};
+		                                  "/var/jb/bin/bash",
+		                                  "/var/jb/usr/local/bin/bash",
+		                                  "/bin/bash",
+		                                  "/usr/bin/bash",
+		                                  "/usr/local/bin/bash",
+		                                  nullptr};
 
 		inline const char *find_shell_path(shell_type type)
 		{
 			const char *const *paths =
-				(type == shell_type::bash) ? bash_path : sh_path;
+			    (type == shell_type::bash) ? bash_path : sh_path;
 			for (int i = 0; paths[i] != nullptr; i++)
 				if (access(paths[i], F_OK) == 0)
 					return paths[i];

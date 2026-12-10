@@ -1,7 +1,7 @@
 # libxmz .clang-format
 ---
 Language: Cpp
-UseTab: Always
+UseTab: ForIndentation
 TabWidth: 4
 IndentWidth: 4
 ContinuationIndentWidth: 4
@@ -94,7 +94,7 @@ AlwaysBreakAfterReturnType: None
 
 ---
 Language: ObjC
-UseTab: Always
+UseTab: ForIndentation
 TabWidth: 4
 IndentWidth: 4
 ContinuationIndentWidth: 4

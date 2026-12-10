@@ -40,24 +40,24 @@ namespace xmz {
 			inline const std::string INFO = "[Info]:";
 			inline const std::string DEBUG = "[Debug]:";
 			inline const std::string KEEP =
-				"[Keep]:"; // no definition for the time being
+			    "[Keep]:"; // no definition for the time being
 
 			inline const std::string emerg =
-				xmz::color::TRBWC + EMERG + xmz::color::NC;
+			    xmz::color::TRBWC + EMERG + xmz::color::NC;
 			inline const std::string alert =
-				xmz::color::RBYC + ALERT + xmz::color::NC;
+			    xmz::color::RBYC + ALERT + xmz::color::NC;
 			inline const std::string crit =
-				xmz::color::RBWC + CRIT + xmz::color::NC;
+			    xmz::color::RBWC + CRIT + xmz::color::NC;
 			inline const std::string error =
-				xmz::color::RED + ERROR + xmz::color::NC;
+			    xmz::color::RED + ERROR + xmz::color::NC;
 			inline const std::string warn =
-				xmz::color::YELLOW + WARN + xmz::color::NC;
+			    xmz::color::YELLOW + WARN + xmz::color::NC;
 			inline const std::string notice =
-				xmz::color::CYAN + NOTICE + xmz::color::NC;
+			    xmz::color::CYAN + NOTICE + xmz::color::NC;
 			inline const std::string info =
-				xmz::color::GREEN + INFO + xmz::color::NC;
+			    xmz::color::GREEN + INFO + xmz::color::NC;
 			inline const std::string debug =
-				xmz::color::GRAY + DEBUG + xmz::color::NC;
+			    xmz::color::GRAY + DEBUG + xmz::color::NC;
 		} /* namespace lv */
 
 		inline std::string get_time()

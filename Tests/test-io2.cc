@@ -33,17 +33,17 @@ static void t_no_hang()
 	std::string big(300000, 'X');
 	auto buf = xmz::io::get_buffer(fds[1]);
 	bool ok =
-		buf->write_all(big.data(),
-					   big.size(),
-					   100); /* the timeout is 100 milliseconds. The test is
+	    buf->write_all(big.data(),
+	                   big.size(),
+	                   100); /* the timeout is 100 milliseconds. The test is
                                     whether it will get stuck. */
 	int after = fcntl(fds[1], F_GETFL, 0) & O_NONBLOCK;
 	CHECK(before == after, "write_all must restore fd O_NONBLOCK flag");
 	CHECK(ok == false, "write_all into full pipe should report failure");
 	fprintf(stderr,
-			"  (ok=%d bytes_written=%zu/300000)\n",
-			ok,
-			buf->bytes_written());
+	        "  (ok=%d bytes_written=%zu/300000)\n",
+	        ok,
+	        buf->bytes_written());
 	::close(fds[0]);
 	::close(fds[1]);
 }

@@ -17,7 +17,7 @@ namespace oc = xmz::ios::objc;
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)app
-	didFinishLaunchingWithOptions:(NSDictionary *)opts
+    didFinishLaunchingWithOptions:(NSDictionary *)opts
 {
 	xmz::crash::init("/var/mobile/Library/Logs/fm.crash.log");
 	xmz::log::info("euid =", (int)geteuid(), "uid =", (int)getuid());
@@ -31,18 +31,18 @@ namespace oc = xmz::ios::objc;
 	[cfg.userContentController addScriptMessageHandler:self.fm name:@"fm"];
 
 	WKWebView *web = [[WKWebView alloc] initWithFrame:vc.view.bounds
-										configuration:cfg];
+	                                    configuration:cfg];
 	web.autoresizingMask =
-		UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+	    UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
 	self.fm.web = web;
 	[vc.view addSubview:web];
 
 	NSString *path = [[NSBundle mainBundle] pathForResource:@"index"
-													 ofType:@"html"
-												inDirectory:@"www"];
+	                                                 ofType:@"html"
+	                                            inDirectory:@"www"];
 	NSURL *fileURL = [NSURL fileURLWithPath:path];
 	[web loadFileURL:fileURL
-		allowingReadAccessToURL:[fileURL URLByDeletingLastPathComponent]];
+	    allowingReadAccessToURL:[fileURL URLByDeletingLastPathComponent]];
 
 	self.window.rootViewController = vc;
 	[self.window makeKeyAndVisible];
@@ -55,6 +55,6 @@ int main(int argc, char *argv[])
 {
 	@autoreleasepool {
 		return UIApplicationMain(
-			argc, argv, nil, NSStringFromClass([AppDelegate class]));
+		    argc, argv, nil, NSStringFromClass([AppDelegate class]));
 	}
 }

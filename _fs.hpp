@@ -46,37 +46,37 @@ namespace xmz {
 		namespace cp {
 			enum class type
 			{
-				file,	// copy file
-				dir,	// copy dir
+				file,   // copy file
+				dir,    // copy dir
 				recdir, // rec copy dir
-				link	// copy link
+				link    // copy link
 			};
 
 			inline bool cp(type t,
-						   const std::string &orig_name,
-						   const std::string &current_name)
+			               const std::string &orig_name,
+			               const std::string &current_name)
 			{
 				try {
 					switch (t) {
 					case type::file:
 						stdfs::copy(orig_name,
-									current_name,
-									stdfs::copy_options::overwrite_existing);
+						            current_name,
+						            stdfs::copy_options::overwrite_existing);
 						break;
 					case type::recdir:
 						stdfs::copy(
-							orig_name,
-							current_name,
-							stdfs::copy_options::recursive |
-								stdfs::copy_options::overwrite_existing);
+						    orig_name,
+						    current_name,
+						    stdfs::copy_options::recursive |
+						        stdfs::copy_options::overwrite_existing);
 						break;
 					case type::dir:
 						stdfs::copy(orig_name, current_name);
 						break;
 					case type::link:
 						stdfs::copy(orig_name,
-									current_name,
-									stdfs::copy_options::copy_symlinks);
+						            current_name,
+						            stdfs::copy_options::copy_symlinks);
 						break;
 					}
 					return true;
@@ -87,8 +87,8 @@ namespace xmz {
 		} /* namespace cp */
 
 		inline bool findstr(const std::string &file,
-							const std::string &keyword,
-							bool fm = false)
+		                    const std::string &keyword,
+		                    bool fm = false)
 		{
 			std::ifstream file_path(file);
 			std::string line;
@@ -96,19 +96,19 @@ namespace xmz {
 				return false;
 			while (std::getline(file_path, line))
 				if (fm ? (line.find(keyword) != std::string::npos)
-					   : (line == keyword))
+				       : (line == keyword))
 					return true;
 			return false;
 		}
 
 		inline bool remove_str_from_file(const std::string &filename,
-										 const std::string &target)
+		                                 const std::string &target)
 		{
 			std::ifstream infile(filename);
 			if (!infile)
 				return false;
 			std::string content((std::istreambuf_iterator<char>(infile)),
-								std::istreambuf_iterator<char>());
+			                    std::istreambuf_iterator<char>());
 			infile.close();
 			size_t pos = 0;
 			while ((pos = content.find(target, pos)) != std::string::npos)
@@ -122,7 +122,7 @@ namespace xmz {
 		}
 
 		inline bool remove_text_line_from_file(const std::string &filename,
-											   const std::string &keyword)
+		                                       const std::string &keyword)
 		{
 			std::ifstream infile(filename);
 			if (!infile)
@@ -143,18 +143,18 @@ namespace xmz {
 
 		inline bool __attribute__((deprecated))
 		remove_file_str_or_remove_text_line(
-			const std::string &filename,
-			const std::string &target_or_keyword,
-			bool def = true)
+		    const std::string &filename,
+		    const std::string &target_or_keyword,
+		    bool def = true)
 		{
 			return def
-					 ? remove_str_from_file(filename, target_or_keyword)
-					 : remove_text_line_from_file(filename, target_or_keyword);
+			         ? remove_str_from_file(filename, target_or_keyword)
+			         : remove_text_line_from_file(filename, target_or_keyword);
 		}
 
 		inline bool mklink(const std::string &target,
-						   const std::string &link_name,
-						   bool def = true)
+		                   const std::string &link_name,
+		                   bool def = true)
 		{
 			try {
 				if (def == true)
@@ -177,16 +177,16 @@ namespace xmz {
 				findresult() = default;
 
 				findresult(const std::string &file,
-						   const std::string &keyword,
-						   bool fm)
+				           const std::string &keyword,
+				           bool fm)
 				{
 					*this = xmz::fs::_::findtext::findresult(file, keyword, fm);
 				}
 			};
 
 			inline findresult findtext(const std::string &file,
-									   const std::string &keyword,
-									   bool fm = false)
+			                           const std::string &keyword,
+			                           bool fm = false)
 			{
 				std::ifstream file_path(file);
 				std::string line;
@@ -217,6 +217,6 @@ namespace xmz {
 				return result;
 			}
 		} /* namespace findtext */
-	}	  /* namespace fs::_ */
+	}     /* namespace fs::_ */
 } /* namespace xmz */
 #endif /* _LIBXMZ_FS_HPP */

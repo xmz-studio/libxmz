@@ -72,14 +72,14 @@ namespace xmz::aux {
 	{
 		try {
 			return static_cast<long long>(
-				std::filesystem::file_size(std::filesystem::path(path)));
+			    std::filesystem::file_size(std::filesystem::path(path)));
 		} catch (const std::filesystem::filesystem_error &) {
 			return -1;
 		}
 	}
 
 	inline long long get_file_size(std::string_view path,
-								   std::error_code &ec) noexcept
+	                               std::error_code &ec) noexcept
 	{
 		ec.clear();
 		auto sz = std::filesystem::file_size(std::filesystem::path(path), ec);
@@ -90,17 +90,17 @@ namespace xmz::aux {
 
 	namespace _ {
 		inline bool stat_ok(std::string_view path,
-							struct stat &st,
-							int (*fn)(const char *, struct stat *))
+		                    struct stat &st,
+		                    int (*fn)(const char *, struct stat *))
 		{
 			std::string buf(path);
 			return fn(buf.c_str(), &st) == 0;
 		}
 
 		inline int stat_ec(std::string_view path,
-						   struct stat &st,
-						   int (*fn)(const char *, struct stat *),
-						   std::error_code &ec)
+		                   struct stat &st,
+		                   int (*fn)(const char *, struct stat *),
+		                   std::error_code &ec)
 		{
 			ec.clear();
 			std::string buf(path);
@@ -181,7 +181,7 @@ namespace xmz::aux {
 	}
 
 	inline std::string resolveln(std::string_view path,
-								 std::error_code &ec) noexcept
+	                             std::error_code &ec) noexcept
 	{
 		ec.clear();
 		char resolved_path[PATH_MAX];

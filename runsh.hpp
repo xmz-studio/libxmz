@@ -30,7 +30,7 @@
 namespace xmz::cmd {
 	/* execute shell but do not capture output */
 	inline int run_shell(const std::string &command,
-						 _runsh::shell_type type = _runsh::shell_type::sh)
+	                     _runsh::shell_type type = _runsh::shell_type::sh)
 	{
 		if (command.empty())
 			return 1;
@@ -41,7 +41,7 @@ namespace xmz::cmd {
 			return -1;
 		if (pid == 0) {
 			execl(
-				shell_path, shell_name, "-c", command.c_str(), (char *)nullptr);
+			    shell_path, shell_name, "-c", command.c_str(), (char *)nullptr);
 			_exit(127);
 		}
 
@@ -71,7 +71,7 @@ namespace xmz::cmd {
 	// execute shell and capture output
 	inline command_result
 	run_shell_capture(const std::string &command,
-					  _runsh::shell_type type = _runsh::shell_type::sh)
+	                  _runsh::shell_type type = _runsh::shell_type::sh)
 	{
 		command_result result{0, "", ""};
 		int stdout_pipe[2], stderr_pipe[2];
@@ -100,7 +100,7 @@ namespace xmz::cmd {
 			const char *shell_path = _runsh::find_shell_path(type);
 			const char *shell_name = _runsh::get_shell_name(type);
 			execl(
-				shell_path, shell_name, "-c", command.c_str(), (char *)nullptr);
+			    shell_path, shell_name, "-c", command.c_str(), (char *)nullptr);
 			_exit(127);
 		}
 

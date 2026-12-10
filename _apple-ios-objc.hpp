@@ -32,27 +32,27 @@ namespace xmz::ios {
  * completion: callback, the parameter is the index of the clicked button
  */
 		inline void present(UIViewController *vc,
-							NSString *title,
-							NSString *message,
-							NSArray<NSString *> *titles,
-							NSInteger cancelIndex,
-							void (^completion)(NSInteger index))
+		                    NSString *title,
+		                    NSString *message,
+		                    NSArray<NSString *> *titles,
+		                    NSInteger cancelIndex,
+		                    void (^completion)(NSInteger index))
 		{
 			UIAlertController *alert = [UIAlertController
-				alertControllerWithTitle:title
-								 message:message
-						  preferredStyle:UIAlertControllerStyleAlert];
+			    alertControllerWithTitle:title
+			                     message:message
+			              preferredStyle:UIAlertControllerStyleAlert];
 			for (NSInteger i = 0; i < (NSInteger)titles.count; ++i) {
 				UIAlertActionStyle style = (i == cancelIndex)
-											 ? UIAlertActionStyleCancel
-											 : UIAlertActionStyleDefault;
+				                             ? UIAlertActionStyleCancel
+				                             : UIAlertActionStyleDefault;
 				UIAlertAction *action =
-					[UIAlertAction actionWithTitle:titles[i]
-											 style:style
-										   handler:^(UIAlertAction *a) {
-											 if (completion)
-												 completion(i);
-										   }];
+				    [UIAlertAction actionWithTitle:titles[i]
+				                             style:style
+				                           handler:^(UIAlertAction *a) {
+					                         if (completion)
+						                         completion(i);
+				                           }];
 				[alert addAction:action];
 			}
 			[vc presentViewController:alert animated:YES completion:nil];

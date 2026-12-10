@@ -32,10 +32,10 @@ namespace xmz::ios {
 		{
 			@autoreleasepool {
 				return UIApplicationMain(
-					argc,
-					argv,
-					nil,
-					delegate ? NSStringFromClass([delegate class]) : nil);
+				    argc,
+				    argv,
+				    nil,
+				    delegate ? NSStringFromClass([delegate class]) : nil);
 			}
 		}
 	} /* namespace objc::ui */
@@ -45,7 +45,7 @@ namespace xmz::ios {
 		inline UIWindow *window()
 		{
 			return
-				[[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+			    [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 		}
 
 		inline UILabel *label(NSString *text)
@@ -56,18 +56,18 @@ namespace xmz::ios {
 			label.textAlignment = NSTextAlignmentCenter;
 			label.translatesAutoresizingMaskIntoConstraints = NO;
 			[label
-				setContentCompressionResistancePriority:UILayoutPriorityRequired
-												forAxis:
-													UILayoutConstraintAxisVertical];
+			    setContentCompressionResistancePriority:UILayoutPriorityRequired
+			                                    forAxis:
+			                                        UILayoutConstraintAxisVertical];
 			[label setContentHuggingPriority:UILayoutPriorityRequired
-									 forAxis:UILayoutConstraintAxisVertical];
+			                         forAxis:UILayoutConstraintAxisVertical];
 			return label;
 		}
 
 		inline UILabel *label(NSString *prefix, NSString *text)
 		{
 			NSString *combined =
-				[NSString stringWithFormat:@"%@%@", prefix, text];
+			    [NSString stringWithFormat:@"%@%@", prefix, text];
 			return label(combined);
 		}
 
@@ -82,7 +82,7 @@ namespace xmz::ios {
 		inline UINavigationController *navctrl(UIViewController *root)
 		{
 			return [[UINavigationController alloc]
-				initWithRootViewController:root];
+			    initWithRootViewController:root];
 		}
 
 		inline constexpr auto &__attribute__((deprecated))
@@ -119,7 +119,7 @@ namespace xmz::ios {
 		}
 
 		inline constexpr auto &__attribute__((deprecated)) textField =
-			textfield;
+		    textfield;
 
 		// add UISwitch
 		inline UISwitch *toggle()
@@ -138,13 +138,13 @@ namespace xmz::ios {
 		}
 
 		inline constexpr auto &__attribute__((deprecated)) scrollView =
-			scrollview;
+		    scrollview;
 
 		// add UIStackView
 		inline UIStackView *stackview(NSArray *arrangedSubviews = nil)
 		{
 			UIStackView *stackView =
-				[[UIStackView alloc] initWithArrangedSubviews:arrangedSubviews];
+			    [[UIStackView alloc] initWithArrangedSubviews:arrangedSubviews];
 			stackView.axis = UILayoutConstraintAxisVertical;
 			stackView.spacing = 10;
 			stackView.distribution = UIStackViewDistributionFill;
@@ -154,7 +154,7 @@ namespace xmz::ios {
 		}
 
 		inline constexpr auto &__attribute__((deprecated)) stackView =
-			stackview;
+		    stackview;
 	} /* namespace objc::make */
 
 	namespace objc {
@@ -169,59 +169,59 @@ namespace xmz::ios {
 			NSMutableArray *constraints = [NSMutableArray array];
 			// central constraint
 			[constraints
-				addObject:[view.centerXAnchor
-							  constraintEqualToAnchor:inView.centerXAnchor]];
+			    addObject:[view.centerXAnchor
+			                  constraintEqualToAnchor:inView.centerXAnchor]];
 			[constraints
-				addObject:[view.centerYAnchor
-							  constraintEqualToAnchor:inView.centerYAnchor]];
+			    addObject:[view.centerYAnchor
+			                  constraintEqualToAnchor:inView.centerYAnchor]];
 			// special treatment of UILabel
 			if ([view isKindOfClass:[UILabel class]]) {
 				UILabel *label = (UILabel *)view;
 				label.numberOfLines = 0;
 				label.textAlignment = NSTextAlignmentCenter;
 				[label
-					setContentCompressionResistancePriority:
-						UILayoutPriorityRequired
-													forAxis:
-														UILayoutConstraintAxisVertical];
+				    setContentCompressionResistancePriority:
+				        UILayoutPriorityRequired
+				                                    forAxis:
+				                                        UILayoutConstraintAxisVertical];
 				[label
-					setContentHuggingPriority:UILayoutPriorityRequired
-									  forAxis:UILayoutConstraintAxisVertical];
+				    setContentHuggingPriority:UILayoutPriorityRequired
+				                      forAxis:UILayoutConstraintAxisVertical];
 				// add margin constraints
 				[constraints
-					addObject:[label.leadingAnchor
-								  constraintGreaterThanOrEqualToAnchor:
-									  inView.leadingAnchor
-															  constant:20]];
+				    addObject:[label.leadingAnchor
+				                  constraintGreaterThanOrEqualToAnchor:
+				                      inView.leadingAnchor
+				                                              constant:20]];
 				[constraints
-					addObject:[label.trailingAnchor
-								  constraintLessThanOrEqualToAnchor:
-									  inView.trailingAnchor
-														   constant:-20]];
+				    addObject:[label.trailingAnchor
+				                  constraintLessThanOrEqualToAnchor:
+				                      inView.trailingAnchor
+				                                           constant:-20]];
 				[constraints
-					addObject:
-						[label.widthAnchor
-							constraintLessThanOrEqualToAnchor:inView.widthAnchor
-													 constant:-40]];
+				    addObject:
+				        [label.widthAnchor
+				            constraintLessThanOrEqualToAnchor:inView.widthAnchor
+				                                     constant:-40]];
 			}
 			[NSLayoutConstraint activateConstraints:constraints];
 		}
 
 		// an enhanced version of the center, which can customize the margin
 		inline void center(UIView *view,
-						   UIView *inView,
-						   CGFloat horizontalPadding,
-						   CGFloat verticalPadding)
+		                   UIView *inView,
+		                   CGFloat horizontalPadding,
+		                   CGFloat verticalPadding)
 		{
 			view.translatesAutoresizingMaskIntoConstraints = NO;
 			NSMutableArray *constraints = [NSMutableArray arrayWithArray:@[
 				[view.centerXAnchor
-					constraintEqualToAnchor:inView.centerXAnchor],
+				    constraintEqualToAnchor:inView.centerXAnchor],
 				[view.centerYAnchor
-					constraintEqualToAnchor:inView.centerYAnchor],
+				    constraintEqualToAnchor:inView.centerYAnchor],
 				[view.widthAnchor
-					constraintLessThanOrEqualToAnchor:inView.widthAnchor
-											 constant:-horizontalPadding * 2]
+				    constraintLessThanOrEqualToAnchor:inView.widthAnchor
+				                             constant:-horizontalPadding * 2]
 			]];
 			// UILabel special treatment
 			if ([view isKindOfClass:[UILabel class]]) {
@@ -229,13 +229,13 @@ namespace xmz::ios {
 				label.numberOfLines = 0;
 				label.textAlignment = NSTextAlignmentCenter;
 				[label
-					setContentCompressionResistancePriority:
-						UILayoutPriorityRequired
-													forAxis:
-														UILayoutConstraintAxisVertical];
+				    setContentCompressionResistancePriority:
+				        UILayoutPriorityRequired
+				                                    forAxis:
+				                                        UILayoutConstraintAxisVertical];
 				[label
-					setContentHuggingPriority:UILayoutPriorityRequired
-									  forAxis:UILayoutConstraintAxisVertical];
+				    setContentHuggingPriority:UILayoutPriorityRequired
+				                      forAxis:UILayoutConstraintAxisVertical];
 			}
 			[NSLayoutConstraint activateConstraints:constraints];
 		}
@@ -244,14 +244,14 @@ namespace xmz::ios {
 		{
 			[NSLayoutConstraint activateConstraints:@[
 				[view.topAnchor constraintEqualToAnchor:inView.topAnchor
-											   constant:padding],
+				                               constant:padding],
 				[view.bottomAnchor constraintEqualToAnchor:inView.bottomAnchor
-												  constant:-padding],
+				                                  constant:-padding],
 				[view.leadingAnchor constraintEqualToAnchor:inView.leadingAnchor
-												   constant:padding],
+				                                   constant:padding],
 				[view.trailingAnchor
-					constraintEqualToAnchor:inView.trailingAnchor
-								   constant:-padding]
+				    constraintEqualToAnchor:inView.trailingAnchor
+				                   constant:-padding]
 			]];
 		}
 
@@ -263,25 +263,25 @@ namespace xmz::ios {
 				view.translatesAutoresizingMaskIntoConstraints = NO;
 				[NSLayoutConstraint activateConstraints:@[
 					[view.centerXAnchor
-						constraintEqualToAnchor:inView.centerXAnchor]
+					    constraintEqualToAnchor:inView.centerXAnchor]
 				]];
 				if (previousView) {
 					[view.topAnchor
-						constraintEqualToAnchor:previousView.bottomAnchor
-									   constant:spacing]
-						.active = YES;
+					    constraintEqualToAnchor:previousView.bottomAnchor
+					                   constant:spacing]
+					    .active = YES;
 				} else {
 					[view.topAnchor constraintEqualToAnchor:inView.topAnchor
-												   constant:spacing]
-						.active = YES;
+					                               constant:spacing]
+					    .active = YES;
 				}
 				previousView = view;
 			}
 			if (previousView) {
 				[previousView.bottomAnchor
-					constraintLessThanOrEqualToAnchor:inView.bottomAnchor
-											 constant:-spacing]
-					.active = YES;
+				    constraintLessThanOrEqualToAnchor:inView.bottomAnchor
+				                             constant:-spacing]
+				    .active = YES;
 			}
 		}
 
@@ -309,37 +309,37 @@ namespace xmz::ios {
 
 	namespace objc::alert {
 		inline void show(UIViewController *vc,
-						 NSString *title,
-						 NSString *message,
-						 NSString *okTitle = @"OK")
+		                 NSString *title,
+		                 NSString *message,
+		                 NSString *okTitle = @"OK")
 		{
 			_::present(vc, title, message, @[ okTitle ], -1, nil);
 		}
 
 		inline void confirm(UIViewController *vc,
-							NSString *title,
-							NSString *message,
-							NSString *cancelTitle,
-							NSString *confirmTitle,
-							void (^completion)(BOOL confirmed))
+		                    NSString *title,
+		                    NSString *message,
+		                    NSString *cancelTitle,
+		                    NSString *confirmTitle,
+		                    void (^completion)(BOOL confirmed))
 		{
 			_::present(vc,
-					   title,
-					   message,
-					   @[ cancelTitle, confirmTitle ],
-					   0,
-					   ^(NSInteger idx) {
-						 if (completion)
-							 completion(idx == 1);
-					   });
+			           title,
+			           message,
+			           @[ cancelTitle, confirmTitle ],
+			           0,
+			           ^(NSInteger idx) {
+				         if (completion)
+					         completion(idx == 1);
+			           });
 		}
 
 		inline void present(UIViewController *vc,
-							NSString *title,
-							NSString *message,
-							NSArray<NSString *> *titles,
-							NSInteger cancelIndex,
-							void (^completion)(NSInteger index))
+		                    NSString *title,
+		                    NSString *message,
+		                    NSArray<NSString *> *titles,
+		                    NSInteger cancelIndex,
+		                    void (^completion)(NSInteger index))
 		{
 			_::present(vc, title, message, titles, cancelIndex, completion);
 		}
@@ -348,41 +348,41 @@ namespace xmz::ios {
 		show(UIViewController *vc, NSString *title, NSString *message)
 		{
 			UIAlertController *alert = [UIAlertController
-				alertControllerWithTitle:title
-								 message:message
-						  preferredStyle:UIAlertControllerStyleAlert];
+			    alertControllerWithTitle:title
+			                     message:message
+			              preferredStyle:UIAlertControllerStyleAlert];
 			UIAlertAction *ok =
-				[UIAlertAction actionWithTitle:@"OK"
-										 style:UIAlertActionStyleDefault
-									   handler:nil];
+			    [UIAlertAction actionWithTitle:@"OK"
+			                             style:UIAlertActionStyleDefault
+			                           handler:nil];
 			[alert addAction:ok];
 			[vc presentViewController:alert animated:YES completion:nil];
 		}
 
 		inline void __attribute__((deprecated))
 		confirm(UIViewController *vc,
-				NSString *title,
-				NSString *message,
-				void (^completion)(BOOL confirmed))
+		        NSString *title,
+		        NSString *message,
+		        void (^completion)(BOOL confirmed))
 		{
 			UIAlertController *alert = [UIAlertController
-				alertControllerWithTitle:title
-								 message:message
-						  preferredStyle:UIAlertControllerStyleAlert];
+			    alertControllerWithTitle:title
+			                     message:message
+			              preferredStyle:UIAlertControllerStyleAlert];
 			UIAlertAction *cancel =
-				[UIAlertAction actionWithTitle:@"Cancel"
-										 style:UIAlertActionStyleCancel
-									   handler:^(UIAlertAction *action) {
-										 if (completion)
-											 completion(NO);
-									   }];
+			    [UIAlertAction actionWithTitle:@"Cancel"
+			                             style:UIAlertActionStyleCancel
+			                           handler:^(UIAlertAction *action) {
+				                         if (completion)
+					                         completion(NO);
+			                           }];
 			UIAlertAction *confirm =
-				[UIAlertAction actionWithTitle:@"Certain"
-										 style:UIAlertActionStyleDefault
-									   handler:^(UIAlertAction *action) {
-										 if (completion)
-											 completion(YES);
-									   }];
+			    [UIAlertAction actionWithTitle:@"Certain"
+			                             style:UIAlertActionStyleDefault
+			                           handler:^(UIAlertAction *action) {
+				                         if (completion)
+					                         completion(YES);
+			                           }];
 			[alert addAction:cancel];
 			[alert addAction:confirm];
 			[vc presentViewController:alert animated:YES completion:nil];
@@ -413,7 +413,7 @@ namespace xmz::ios {
 		inline UIFont *monospaced(CGFloat size)
 		{
 			return [UIFont monospacedDigitSystemFontOfSize:size
-													weight:UIFontWeightRegular];
+			                                        weight:UIFontWeightRegular];
 		}
 	} /* namespace objc::font */
 
@@ -497,17 +497,17 @@ namespace xmz::ios {
 		inline UIColor *rgb(CGFloat r, CGFloat g, CGFloat b)
 		{
 			return [UIColor colorWithRed:r / 255.0
-								   green:g / 255.0
-									blue:b / 255.0
-								   alpha:1.0];
+			                       green:g / 255.0
+			                        blue:b / 255.0
+			                       alpha:1.0];
 		}
 
 		inline UIColor *rgba(CGFloat r, CGFloat g, CGFloat b, CGFloat a)
 		{
 			return [UIColor colorWithRed:r / 255.0
-								   green:g / 255.0
-									blue:b / 255.0
-								   alpha:a];
+			                       green:g / 255.0
+			                        blue:b / 255.0
+			                       alpha:a];
 		}
 	} /* namespace objc::color */
 } /* namespace xmz::ios */

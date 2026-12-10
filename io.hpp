@@ -63,12 +63,12 @@ namespace xmz {
 		{
 			public:
 			explicit io_error(const std::string &message)
-				: std::system_error(errno, std::generic_category(), message)
+			    : std::system_error(errno, std::generic_category(), message)
 			{}
 
 			explicit io_error(int error_code, const std::string &message)
-				: std::system_error(
-					  error_code, std::generic_category(), message)
+			    : std::system_error(
+			          error_code, std::generic_category(), message)
 			{}
 		};
 
@@ -80,9 +80,9 @@ namespace xmz {
 		{
 			public:
 			explicit fd_buffer(int f, size_t cap = LINEAR_BUFFER_SIZE)
-				: fd_(f),
-				  closed_(false),
-				  cap_(f == 2 ? 1 : cap)
+			    : fd_(f),
+			      closed_(false),
+			      cap_(f == 2 ? 1 : cap)
 			{
 				if (fd_ < 0)
 					throw io_error("Invalid file descriptor");
@@ -106,8 +106,8 @@ namespace xmz {
 			fd_buffer &operator=(const fd_buffer &) = delete;
 
 			bool write_all(const void *data,
-						   size_t count,
-						   int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
+			               size_t count,
+			               int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
 			{
 				if (count == 0)
 					return true;
@@ -118,11 +118,11 @@ namespace xmz {
 
 				std::lock_guard<std::mutex> lk(mtx_);
 				return write_locked(
-					static_cast<const char *>(data), count, timeout_ms);
+				    static_cast<const char *>(data), count, timeout_ms);
 			}
 
 			void write_string(const std::string &s,
-							  int t = DEFAULT_FLUSH_TIMEOUT_MS)
+			                  int t = DEFAULT_FLUSH_TIMEOUT_MS)
 			{
 				write_all(s.data(), s.size(), t);
 			}
@@ -144,7 +144,7 @@ namespace xmz {
 			{
 				std::lock_guard<std::mutex> lk(mtx_);
 				while (!flush_locked(
-					timeout_ms)) { /* continue to retry until empty or fd error */
+				    timeout_ms)) { /* continue to retry until empty or fd error */
 				}
 			}
 
@@ -219,7 +219,7 @@ namespace xmz {
 				size_t off = 0;
 				while (off < buf_.size()) {
 					ssize_t w =
-						::write(fd_, buf_.data() + off, buf_.size() - off);
+					    ::write(fd_, buf_.data() + off, buf_.size() - off);
 					if (w > 0) {
 						off += static_cast<size_t>(w);
 						total_written_ += static_cast<size_t>(w);
@@ -392,23 +392,23 @@ namespace xmz {
 		}
 
 		inline bool write_all(int fd,
-							  const void *buf,
-							  size_t count,
-							  int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
+		                      const void *buf,
+		                      size_t count,
+		                      int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
 		{
 			return get_buffer(fd)->write_all(buf, count, timeout_ms);
 		}
 
 		inline void write_string(int fd,
-								 const std::string &str,
-								 int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
+		                         const std::string &str,
+		                         int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
 		{
 			get_buffer(fd)->write_string(str, timeout_ms);
 		}
 
 		inline void write_cstr(int fd,
-							   const char *str,
-							   int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
+		                       const char *str,
+		                       int timeout_ms = DEFAULT_FLUSH_TIMEOUT_MS)
 		{
 			get_buffer(fd)->write_cstr(str, timeout_ms);
 		}
@@ -576,7 +576,7 @@ namespace xmz {
 		{
 			public:
 			explicit scoped_fd(int f)
-				: fd_(f)
+			    : fd_(f)
 			{
 				if (fd_ < 0)
 					throw io_error("Invalid file descriptor");
@@ -594,7 +594,7 @@ namespace xmz {
 			scoped_fd &operator=(const scoped_fd &) = delete;
 
 			scoped_fd(scoped_fd &&other) noexcept
-				: fd_(other.fd_)
+			    : fd_(other.fd_)
 			{
 				other.fd_ = -1;
 			}

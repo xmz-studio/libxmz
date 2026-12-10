@@ -21,34 +21,34 @@ namespace oc = xmz::ios::objc;
 @implementation WKTestDelegate
 
 - (void)webView:(WKWebView *)webView
-	didFinishNavigation:(WKNavigation *)navigation
+    didFinishNavigation:(WKNavigation *)navigation
 {
 	xmz::log::info("WKWebView didFinishNavigation");
 	[webView
-		evaluateJavaScript:@"document.getElementById('msg').textContent"
-		 completionHandler:^(id result, NSError *err) {
-			 if (err)
-				 xmz::log::error("evaluateJavaScript error:",
-								 err.localizedDescription.UTF8String);
-			 else
-				 xmz::log::info("JS msg =", [result description].UTF8String);
-		 }];
+	    evaluateJavaScript:@"document.getElementById('msg').textContent"
+	     completionHandler:^(id result, NSError *err) {
+		     if (err)
+			     xmz::log::error("evaluateJavaScript error:",
+			                     err.localizedDescription.UTF8String);
+		     else
+			     xmz::log::info("JS msg =", [result description].UTF8String);
+	     }];
 }
 
 - (void)webView:(WKWebView *)webView
-	didFailNavigation:(WKNavigation *)navigation
-			withError:(NSError *)error
+    didFailNavigation:(WKNavigation *)navigation
+            withError:(NSError *)error
 {
 	xmz::log::error("WKWebView didFailNavigation:",
-					error.localizedDescription.UTF8String);
+	                error.localizedDescription.UTF8String);
 }
 
 - (void)webView:(WKWebView *)webView
-	didFailProvisionalNavigation:(WKNavigation *)navigation
-					   withError:(NSError *)error
+    didFailProvisionalNavigation:(WKNavigation *)navigation
+                       withError:(NSError *)error
 {
 	xmz::log::error("WKWebView didFailProvisional:",
-					error.localizedDescription.UTF8String);
+	                error.localizedDescription.UTF8String);
 }
 
 @end
@@ -62,7 +62,7 @@ namespace oc = xmz::ios::objc;
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)app
-	didFinishLaunchingWithOptions:(NSDictionary *)opts
+    didFinishLaunchingWithOptions:(NSDictionary *)opts
 {
 	xmz::log::info("didFinishLaunching");
 
@@ -71,8 +71,8 @@ namespace oc = xmz::ios::objc;
 	vc.view.backgroundColor = oc::color::white();
 
 	NSString *path = [[NSBundle mainBundle] pathForResource:@"index"
-													 ofType:@"html"
-												inDirectory:@"www"];
+	                                                 ofType:@"html"
+	                                            inDirectory:@"www"];
 	if (!path) {
 		xmz::log::error("index.html not found in bundle");
 		self.window.rootViewController = vc;
@@ -86,9 +86,9 @@ namespace oc = xmz::ios::objc;
 
 	WKWebViewConfiguration *cfg = [[WKWebViewConfiguration alloc] init];
 	WKWebView *web = [[WKWebView alloc] initWithFrame:vc.view.bounds
-										configuration:cfg];
+	                                    configuration:cfg];
 	web.autoresizingMask =
-		UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+	    UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
 
 	self.navDelegate = [[WKTestDelegate alloc] init];
 	self.navDelegate.hostVC = vc;
@@ -110,6 +110,6 @@ int main(int argc, char *argv[])
 	xmz::crash::init_crash_handler("/tmp/libxmz-test-wkwebview.crash.log");
 	@autoreleasepool {
 		return UIApplicationMain(
-			argc, argv, nil, NSStringFromClass([AppDelegate class]));
+		    argc, argv, nil, NSStringFromClass([AppDelegate class]));
 	}
 }

@@ -72,7 +72,7 @@ namespace xmz::crash {
 		int fd = -1;
 		if (_::g_crash_log_path[0] != '\0')
 			fd = ::open(
-				_::g_crash_log_path, O_WRONLY | O_CREAT | O_APPEND, 0644);
+			    _::g_crash_log_path, O_WRONLY | O_CREAT | O_APPEND, 0644);
 		int out_fd = (fd >= 0) ? fd : STDERR_FILENO;
 
 		const char *head = "CRASH\n";

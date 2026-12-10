@@ -36,7 +36,7 @@ inline bool fm_is_protected(NSString *canon)
 @implementation FMHandler
 
 - (void)userContentController:(WKUserContentController *)ucc
-	  didReceiveScriptMessage:(WKScriptMessage *)msg
+      didReceiveScriptMessage:(WKScriptMessage *)msg
 {
 	if (![msg.name isEqualToString:@"fm"])
 		return;
@@ -57,9 +57,9 @@ inline bool fm_is_protected(NSString *canon)
 			NSMutableArray *arr = [NSMutableArray array];
 			std::error_code ec;
 			for (auto it = fs::directory_iterator(
-					 p, fs::directory_options::skip_permission_denied, ec);
-				 !ec && it != fs::directory_iterator();
-				 it.increment(ec)) {
+			         p, fs::directory_options::skip_permission_denied, ec);
+			     !ec && it != fs::directory_iterator();
+			     it.increment(ec)) {
 				auto &e = *it;
 				bool isd = e.is_directory(ec);
 				long long sz = 0;
@@ -85,13 +85,13 @@ inline bool fm_is_protected(NSString *canon)
 			bool isd = fs::is_directory(p, ec);
 			auto sz = isd ? 0LL : (long long)fs::file_size(p, ec);
 			[self reply:rid
-					 ok:YES
-				   data:@{
-					   @"abs" : full,
-					   @"dir" : @(isd),
-					   @"size" : @(sz),
-					   @"symlink" : @(fs::is_symlink(p, ec))
-				   }];
+			         ok:YES
+			       data:@{
+				       @"abs" : full,
+				       @"dir" : @(isd),
+				       @"size" : @(sz),
+				       @"symlink" : @(fs::is_symlink(p, ec))
+			       }];
 		} else if ([op isEqualToString:@"read"]) {
 			long long sz = xmz::aux::get_file_size(p);
 			if (sz < 0) {
@@ -116,7 +116,7 @@ inline bool fm_is_protected(NSString *canon)
 				return;
 			}
 			bool ok =
-				xmz::aux::is_dir(p) ? xmz::fs::recrmdir(p) : xmz::fs::rmfile(p);
+			    xmz::aux::is_dir(p) ? xmz::fs::recrmdir(p) : xmz::fs::rmfile(p);
 			[self reply:rid ok:ok err:ok ? nil : @"rm failed"];
 		} else if ([op isEqualToString:@"rename"]) {
 			NSString *to = fm_abspath(req[@"to"]);
@@ -130,9 +130,9 @@ inline bool fm_is_protected(NSString *canon)
 			NSString *to = fm_abspath(req[@"to"]);
 			bool isd = xmz::aux::is_dir(p);
 			bool ok = xmz::fs::cp(isd ? xmz::fs::cptype::recdir
-									  : xmz::fs::cptype::file,
-								  p,
-								  to.UTF8String);
+			                          : xmz::fs::cptype::file,
+			                      p,
+			                      to.UTF8String);
 			[self reply:rid ok:ok err:ok ? nil : @"cp failed"];
 		} else if ([op isEqualToString:@"symlink"]) {
 			NSString *to = fm_abspath(req[@"to"]);
@@ -141,12 +141,12 @@ inline bool fm_is_protected(NSString *canon)
 		} else if ([op isEqualToString:@"sh"]) {
 			auto r = xmz::cmd::runsh_capture([req[@"cmd"] UTF8String]);
 			[self reply:rid
-					 ok:YES
-				   data:@{
-					   @"code" : @(r.exit_code),
-					   @"out" : @(r.stdout_output.c_str()),
-					   @"err" : @(r.stderr_output.c_str())
-				   }];
+			         ok:YES
+			       data:@{
+				       @"code" : @(r.exit_code),
+				       @"out" : @(r.stdout_output.c_str()),
+				       @"err" : @(r.stderr_output.c_str())
+			       }];
 		} else {
 			[self reply:rid ok:NO err:@"unknown op"];
 		}
@@ -168,9 +168,9 @@ inline bool fm_is_protected(NSString *canon)
 
 	NSData *j = [NSJSONSerialization dataWithJSONObject:r options:0 error:nil];
 	NSString *js = [NSString
-		stringWithFormat:@"window.__fmCb(%@)",
-						 [[NSString alloc] initWithData:j
-											   encoding:NSUTF8StringEncoding]];
+	    stringWithFormat:@"window.__fmCb(%@)",
+	                     [[NSString alloc] initWithData:j
+	                                           encoding:NSUTF8StringEncoding]];
 	dispatch_async(dispatch_get_main_queue(), ^{
 	  [self.web evaluateJavaScript:js completionHandler:nil];
 	});

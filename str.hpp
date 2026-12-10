@@ -25,7 +25,7 @@
 namespace xmz {
 	namespace str {
 		inline std::vector<std::string> split(const std::string &s,
-											  const std::string &delimiter)
+		                                      const std::string &delimiter)
 		{
 			std::vector<std::string> tokens;
 			size_t start = 0, end;
@@ -47,7 +47,7 @@ namespace xmz {
 		}
 
 		inline std::string join(const std::vector<std::string> &parts,
-								const std::string &delimiter)
+		                        const std::string &delimiter)
 		{
 			if (parts.empty())
 				return "";

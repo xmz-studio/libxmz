@@ -27,9 +27,9 @@ std::string mydata = jb + "/opt/libxmz/testapp-a/data";
 		xmz::fs::mkdir(mydata);
 	// test write text
 	if (xmz::fs::writefile({"name: testapp-a",
-							"bundle: io.github.xmz-team.libxmz.testapp-a",
-							"version: 0.0.1"},
-						   mydata + "Info.ini")) {
+	                        "bundle: io.github.xmz-team.libxmz.testapp-a",
+	                        "version: 0.0.1"},
+	                       mydata + "Info.ini")) {
 		xmz::log::debug("write successfully!");
 		return YES;
 	} else {
@@ -43,7 +43,7 @@ std::string mydata = jb + "/opt/libxmz/testapp-a/data";
 int main(int argc, char *argv[])
 {
 	xmz::crash::init_crash_handler(
-		"/var/log/io.github.xmz-team.libxmz.testapp-a.log");
+	    "/var/log/io.github.xmz-team.libxmz.testapp-a.log");
 	apprun *app = [[apprun alloc] init];
 	[app test];
 	return oc::ui::run(argc, argv, [apprun class]);

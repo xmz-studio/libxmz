@@ -47,7 +47,7 @@ namespace xmz {
 		}
 
 		inline bool touch(const std::string &filename,
-						  std::error_code &ec) noexcept
+		                  std::error_code &ec) noexcept
 		{
 			int fd = ::open(filename.c_str(), O_WRONLY | O_CREAT, 0644);
 			if (fd < 0) {
@@ -70,10 +70,10 @@ namespace xmz {
 		}
 
 		inline bool emptyfile(const std::string &filename,
-							  std::error_code &ec) noexcept
+		                      std::error_code &ec) noexcept
 		{
 			int fd =
-				::open(filename.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+			    ::open(filename.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if (fd < 0) {
 				ec = std::error_code(errno, std::system_category());
 				return false;
@@ -109,7 +109,7 @@ namespace xmz {
 		}
 
 		inline bool writefile(std::initializer_list<std::string> lines,
-							  const std::string &file)
+		                      const std::string &file)
 		{
 			std::ofstream outfile(file);
 			if (!outfile.is_open())
@@ -166,8 +166,8 @@ namespace xmz {
 		using cptype = _::cp::type;
 
 		inline bool cp(_::cp::type type,
-					   const std::string &orig_name,
-					   const std::string &current_name)
+		               const std::string &orig_name,
+		               const std::string &current_name)
 		{
 			return _::cp::cp(type, orig_name, current_name);
 		}
@@ -176,7 +176,7 @@ namespace xmz {
 		{
 			try {
 				std::filesystem::path currentdir =
-					std::filesystem::current_path();
+				    std::filesystem::current_path();
 				return currentdir;
 			} catch (const std::filesystem::filesystem_error &) {
 				return "";
@@ -199,49 +199,49 @@ namespace xmz {
 		}
 
 		inline bool fmfindstr(const std::string &file,
-							  const std::string &keyword)
+		                      const std::string &keyword)
 		{
 			return _::findstr(file, keyword, true);
 		}
 
 		inline bool rmfilestr(const std::string &filename,
-							  const std::string &target)
+		                      const std::string &target)
 		{
 			return _::remove_str_from_file(filename, target);
 		}
 
 		inline bool rmtextline(const std::string &filename,
-							   const std::string &keyword)
+		                       const std::string &keyword)
 		{
 			return _::remove_text_line_from_file(filename, keyword);
 		}
 
 		inline bool mklnfile(const std::string &target,
-							 const std::string &link_name)
+		                     const std::string &link_name)
 		{
 			return _::mklink(target, link_name, true);
 		}
 
 		inline bool mklndir(const std::string &target,
-							const std::string &link_name)
+		                    const std::string &link_name)
 		{
 			return _::mklink(target, link_name, false);
 		}
 
 		inline _::findtext::findresult fmfindresult(const std::string &file,
-													const std::string &keyword)
+		                                            const std::string &keyword)
 		{
 			return _::findtext::findresult(file, keyword, false);
 		}
 
 		inline _::findtext::findresult findresult(const std::string &file,
-												  const std::string &keyword)
+		                                          const std::string &keyword)
 		{
 			return _::findtext::findresult(file, keyword, true);
 		}
 
 		inline bool rename(const std::string &orig_name,
-						   const std::string &new_name)
+		                   const std::string &new_name)
 		{
 			try {
 				std::filesystem::rename(orig_name, new_name);
