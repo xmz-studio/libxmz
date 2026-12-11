@@ -89,7 +89,7 @@ IndentGotoLabels: false
 IndentWrappedFunctionNames: false
 BreakStringLiterals: false
 PenaltyReturnTypeOnItsOwnLine: 60
-AlwaysBreakTemplateDeclarations: Yes
+AlwaysBreakTemplateDeclarations: MultiLine
 AlwaysBreakAfterReturnType: None
 
 ---
@@ -181,7 +181,7 @@ IndentGotoLabels: false
 IndentWrappedFunctionNames: false
 BreakStringLiterals: false
 PenaltyReturnTypeOnItsOwnLine: 60
-AlwaysBreakTemplateDeclarations: Yes
+AlwaysBreakTemplateDeclarations: MultiLine
 AlwaysBreakAfterReturnType: None
 ObjCBlockIndentWidth: 4
 ObjCSpaceAfterProperty: false

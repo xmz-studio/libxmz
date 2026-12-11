@@ -65,50 +65,42 @@ namespace xmz {
 			return "[" + xmz::get_time_str() + "]:";
 		}
 
-		template <typename... Args>
-		inline void emerg(const Args &...args)
+		template <typename... Args> inline void emerg(const Args &...args)
 		{
 			xmz::perrln(xmz::log::lv::emerg, get_time(), args...);
 		}
 
-		template <typename... Args>
-		inline void alert(const Args &...args)
+		template <typename... Args> inline void alert(const Args &...args)
 		{
 			xmz::perrln(xmz::log::lv::alert, get_time(), args...);
 		}
 
-		template <typename... Args>
-		inline void crit(const Args &...args)
+		template <typename... Args> inline void crit(const Args &...args)
 		{
 			xmz::perrln(xmz::log::lv::crit, get_time(), args...);
 		}
 
-		template <typename... Args>
-		inline void error(const Args &...args)
+		template <typename... Args> inline void error(const Args &...args)
 		{
 			xmz::perrln(xmz::log::lv::error, get_time(), args...);
 		}
 
-		template <typename... Args>
-		inline void warn(const Args &...args)
+		template <typename... Args> inline void warn(const Args &...args)
 		{
 			xmz::perrln(xmz::log::lv::warn, get_time(), args...);
 		}
 
-		template <typename... Args>
-		inline void notice(const Args &...args)
+		template <typename... Args> inline void notice(const Args &...args)
 		{
 			xmz::perrln(xmz::log::lv::notice, get_time(), args...);
 		}
 
-		template <typename... Args>
-		inline void info(const Args &...args)
+		template <typename... Args> inline void info(const Args &...args)
 		{
 			xmz::println(xmz::log::lv::info, get_time(), args...);
 		}
 
-		template <typename... Args>
-		inline void debug(const Args &...args)
+		template <typename... Args> inline void debug(const Args &...args)
 		{
 			xmz::perrln(xmz::log::lv::debug, get_time(), args...);
 		}

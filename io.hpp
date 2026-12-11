@@ -472,8 +472,7 @@ namespace xmz {
 			get_buffer(fd)->write_cstr(str, timeout_ms);
 		}
 #if !_LIBXMZ_HAS_STD_FORMAT
-		template <typename T>
-		inline std::string format_fallback(const T &value)
+		template <typename T> inline std::string format_fallback(const T &value)
 		{
 			std::ostringstream oss;
 			oss << value;
@@ -494,8 +493,7 @@ namespace xmz {
 			return value ? std::string(value) : "(null)";
 		}
 #endif
-		template <typename T>
-		inline std::string format_value(const T &value)
+		template <typename T> inline std::string format_value(const T &value)
 		{
 			if constexpr (std::is_same_v<T, char>)
 				return std::string(1, value);
@@ -515,23 +513,18 @@ namespace xmz {
 #endif
 		}
 
-		template <typename T>
-		struct is_string_like : std::false_type {};
+		template <typename T> struct is_string_like : std::false_type {};
 
-		template <>
-		struct is_string_like<std::string> : std::true_type {};
+		template <> struct is_string_like<std::string> : std::true_type {};
 
-		template <>
-		struct is_string_like<const char *> : std::true_type {};
+		template <> struct is_string_like<const char *> : std::true_type {};
 
-		template <>
-		struct is_string_like<char *> : std::true_type {};
+		template <> struct is_string_like<char *> : std::true_type {};
 
 		template <size_t N>
 		struct is_string_like<const char[N]> : std::true_type {};
 
-		template <size_t N>
-		struct is_string_like<char[N]> : std::true_type {};
+		template <size_t N> struct is_string_like<char[N]> : std::true_type {};
 
 		inline void print()
 		{}
@@ -544,8 +537,7 @@ namespace xmz {
 			(void)fd;
 		}
 
-		template <typename T>
-		void print(const T &value)
+		template <typename T> void print(const T &value)
 		{
 			if constexpr (std::is_pointer_v<T> && is_string_like<T>::value)
 				if (!value)
@@ -563,16 +555,14 @@ namespace xmz {
 			print(rest...);
 		}
 
-		template <typename... Args>
-		void println(const Args &...args)
+		template <typename... Args> void println(const Args &...args)
 		{
 			print(args...);
 			write_all(1, "\n", 1);
 			flush(1);
 		}
 
-		template <typename T>
-		void perr(const T &value)
+		template <typename T> void perr(const T &value)
 		{
 			if constexpr (std::is_pointer_v<T> && is_string_like<T>::value)
 				if (!value)
@@ -590,16 +580,14 @@ namespace xmz {
 			perr(rest...);
 		}
 
-		template <typename... Args>
-		void perrln(const Args &...args)
+		template <typename... Args> void perrln(const Args &...args)
 		{
 			perr(args...);
 			write_all(2, "\n", 1);
 			flush(2);
 		}
 
-		template <typename T>
-		void fprint(int fd, const T &value)
+		template <typename T> void fprint(int fd, const T &value)
 		{
 			if (fd < 0)
 				throw io_error("Invalid file descriptor");
@@ -619,8 +607,7 @@ namespace xmz {
 			fprint(fd, rest...);
 		}
 
-		template <typename... Args>
-		void fprintln(int fd, const Args &...args)
+		template <typename... Args> void fprintln(int fd, const Args &...args)
 		{
 			fprint(fd, args...);
 			write_all(fd, "\n", 1);
