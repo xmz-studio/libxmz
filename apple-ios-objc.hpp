@@ -27,7 +27,7 @@
 
 namespace xmz::ios {
 	namespace objc::ui {
-		// MARK: simple application entrance
+		/* simple application entrance */
 		inline int run(int argc, char *argv[], id delegate = nil)
 		{
 			@autoreleasepool {
@@ -40,7 +40,7 @@ namespace xmz::ios {
 		}
 	} /* namespace objc::ui */
 
-	// MARK: window establishment assistance
+	/* window establishment assistance */
 	namespace objc::make {
 		inline UIWindow *window()
 		{
@@ -85,11 +85,6 @@ namespace xmz::ios {
 			    initWithRootViewController:root];
 		}
 
-		inline constexpr auto &__attribute__((deprecated))
-		navigationController = navctrl;
-		inline constexpr auto &__attribute__((deprecated)) navctl = navctrl;
-
-		// add UIImageView
 		inline UIImageView *imageview(UIImage *image)
 		{
 			UIImageView *imageView = [[UIImageView alloc] initWithImage:image];
@@ -104,11 +99,6 @@ namespace xmz::ios {
 			return imageview(image);
 		}
 
-		inline auto __attribute__((deprecated)) imgview = [](auto &&arg) {
-			return imageview(std::forward<decltype(arg)>(arg));
-		};
-
-		// add UITextField
 		inline UITextField *textfield(NSString *placeholder = nil)
 		{
 			UITextField *textField = [[UITextField alloc] init];
@@ -118,10 +108,6 @@ namespace xmz::ios {
 			return textField;
 		}
 
-		inline constexpr auto &__attribute__((deprecated)) textField =
-		    textfield;
-
-		// add UISwitch
 		inline UISwitch *toggle()
 		{
 			UISwitch *toggle = [[UISwitch alloc] init];
@@ -129,7 +115,6 @@ namespace xmz::ios {
 			return toggle;
 		}
 
-		// add UIScrollView
 		inline UIScrollView *scrollview()
 		{
 			UIScrollView *scrollView = [[UIScrollView alloc] init];
@@ -137,10 +122,6 @@ namespace xmz::ios {
 			return scrollView;
 		}
 
-		inline constexpr auto &__attribute__((deprecated)) scrollView =
-		    scrollview;
-
-		// add UIStackView
 		inline UIStackView *stackview(NSArray *arrangedSubviews = nil)
 		{
 			UIStackView *stackView =
@@ -152,29 +133,26 @@ namespace xmz::ios {
 			stackView.translatesAutoresizingMaskIntoConstraints = NO;
 			return stackView;
 		}
-
-		inline constexpr auto &__attribute__((deprecated)) stackView =
-		    stackview;
 	} /* namespace objc::make */
 
 	namespace objc {
 		namespace mk = make;
 	}
 
-	// MARK: automatic layout assistance
+	/* automatic layout assistance */
 	namespace objc::layout {
 		inline void center(UIView *view, UIView *inView)
 		{
 			view.translatesAutoresizingMaskIntoConstraints = NO;
 			NSMutableArray *constraints = [NSMutableArray array];
-			// central constraint
+			/* central constraint */
 			[constraints
 			    addObject:[view.centerXAnchor
 			                  constraintEqualToAnchor:inView.centerXAnchor]];
 			[constraints
 			    addObject:[view.centerYAnchor
 			                  constraintEqualToAnchor:inView.centerYAnchor]];
-			// special treatment of UILabel
+			/* special treatment of UILabel */
 			if ([view isKindOfClass:[UILabel class]]) {
 				UILabel *label = (UILabel *)view;
 				label.numberOfLines = 0;
@@ -187,7 +165,7 @@ namespace xmz::ios {
 				[label
 				    setContentHuggingPriority:UILayoutPriorityRequired
 				                      forAxis:UILayoutConstraintAxisVertical];
-				// add margin constraints
+				/* add margin constraints */
 				[constraints
 				    addObject:[label.leadingAnchor
 				                  constraintGreaterThanOrEqualToAnchor:
@@ -207,7 +185,7 @@ namespace xmz::ios {
 			[NSLayoutConstraint activateConstraints:constraints];
 		}
 
-		// an enhanced version of the center, which can customize the margin
+		/* an enhanced version of the center, which can customize the margin */
 		inline void center(UIView *view,
 		                   UIView *inView,
 		                   CGFloat horizontalPadding,
@@ -223,7 +201,7 @@ namespace xmz::ios {
 				    constraintLessThanOrEqualToAnchor:inView.widthAnchor
 				                             constant:-horizontalPadding * 2]
 			]];
-			// UILabel special treatment
+			/* UILabel special treatment */
 			if ([view isKindOfClass:[UILabel class]]) {
 				UILabel *label = (UILabel *)view;
 				label.numberOfLines = 0;
@@ -255,7 +233,6 @@ namespace xmz::ios {
 			]];
 		}
 
-		// arrange vertically
 		inline void vstack(NSArray *views, UIView *inView, CGFloat spacing = 8)
 		{
 			UIView *previousView = nil;
@@ -285,9 +262,6 @@ namespace xmz::ios {
 			}
 		}
 
-		inline constexpr auto &__attribute__((deprecated)) vStack = vstack;
-
-		// add constraint shortcuts
 		inline void width(UIView *view, CGFloat width)
 		{
 			[view.widthAnchor constraintEqualToConstant:width].active = YES;
@@ -343,51 +317,6 @@ namespace xmz::ios {
 		{
 			_::present(vc, title, message, titles, cancelIndex, completion);
 		}
-
-		inline void __attribute__((deprecated))
-		show(UIViewController *vc, NSString *title, NSString *message)
-		{
-			UIAlertController *alert = [UIAlertController
-			    alertControllerWithTitle:title
-			                     message:message
-			              preferredStyle:UIAlertControllerStyleAlert];
-			UIAlertAction *ok =
-			    [UIAlertAction actionWithTitle:@"OK"
-			                             style:UIAlertActionStyleDefault
-			                           handler:nil];
-			[alert addAction:ok];
-			[vc presentViewController:alert animated:YES completion:nil];
-		}
-
-		inline void __attribute__((deprecated))
-		confirm(UIViewController *vc,
-		        NSString *title,
-		        NSString *message,
-		        void (^completion)(BOOL confirmed))
-		{
-			UIAlertController *alert = [UIAlertController
-			    alertControllerWithTitle:title
-			                     message:message
-			              preferredStyle:UIAlertControllerStyleAlert];
-			UIAlertAction *cancel =
-			    [UIAlertAction actionWithTitle:@"Cancel"
-			                             style:UIAlertActionStyleCancel
-			                           handler:^(UIAlertAction *action) {
-				                         if (completion)
-					                         completion(NO);
-			                           }];
-			UIAlertAction *confirm =
-			    [UIAlertAction actionWithTitle:@"Certain"
-			                             style:UIAlertActionStyleDefault
-			                           handler:^(UIAlertAction *action) {
-				                         if (completion)
-					                         completion(YES);
-			                           }];
-			[alert addAction:cancel];
-			[alert addAction:confirm];
-			[vc presentViewController:alert animated:YES completion:nil];
-		}
-
 	} /* namespace objc::alert */
 
 	namespace objc::font {
@@ -436,7 +365,6 @@ namespace xmz::ios {
 		namespace img = image;
 	}
 
-	// MARK: color auxiliary
 	namespace objc::color {
 		inline UIColor *white()
 		{
@@ -493,7 +421,7 @@ namespace xmz::ios {
 		inline constexpr auto &sysgreen = system_green;
 		inline constexpr auto &sysbackground = system_background;
 
-		// custom RGB color
+		/* custom RGB color */
 		inline UIColor *rgb(CGFloat r, CGFloat g, CGFloat b)
 		{
 			return [UIColor colorWithRed:r / 255.0
@@ -514,4 +442,4 @@ namespace xmz::ios {
 #else
 #error "only apple platform and use objc/objc++ code, only then can it be used"
 #endif /* __OBJC__ && __APPLE__ */
-#endif // LIBXMZ_IOS_APPLE_OBJC_HPP
+#endif /* LIBXMZ_IOS_APPLE_OBJC_HPP */

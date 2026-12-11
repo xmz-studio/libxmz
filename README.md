@@ -3,32 +3,49 @@
 ## Introduce
 a c++ library with simple functions  
 **using namespace xmz;** is not recommended  
-If you use **using namespace xmz;** or **using namespace xmz::fs;** etc., and use namespace other libraries or third-party libraries, the following bad situation will occur  
+
+## example use
 ```cc
 #include <string>
-#include <filesystem>
-#include <unistd.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 #include <libxmz/io.hpp>
 #include <libxmz/fs.hpp>
-#include <apple-ios-objc.hpp>
+#include <libxmz/aux.hpp>
 
-using namespace xmz;
-using namespace xmz::fs;
-using namespace std;
-using namespace std::filesystem;
-int main() {
-    rename("a", "b"); /* conflict with POSIX's rename */
-    ios::ui::run(...); /* conflict with ios(std::ios) */
-    print("XXX"); /* conflict with print(std::print) */
-    println("XXX"); /* conflict with println(std::println) */
-    ... /* more conflicts */
-    return 0;
+int main(void)
+{
+	std::string path = "./example";
+	std::string file = path + "/example.txt";
+
+	xmz::println("this is example program");
+
+	if (xmz::aux::is_dir(path))
+		xmz::println("dir:", path, "exist");
+	else {
+		if (xmz::fs::mkdir(path))
+			xmz::println("dir:", path, "created");
+		else {
+			xmz::perrln("mkdir failed!");
+			return 1;
+		}
+	}
+
+	if (xmz::fs::writefile("hello world\n", file))
+		xmz::println("write:", file, "ok");
+	else {
+		xmz::perrln("write failed!");
+		return 1;
+	}
+
+	std::string text = xmz::fs::readfile_str(file);
+	if (text.empty()) {
+		xmz::perrln("read failed!");
+		return 1;
+	}
+	xmz::println("read back:", text);
+	return 0;
 }
 ```
-this is terrible, because there will be compilation conflicts, ambiguity, and unknown behavior at runtime...  
 
 ---
 
