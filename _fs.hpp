@@ -44,8 +44,7 @@ namespace xmz {
 		}
 
 		namespace cp {
-			enum class type
-			{
+			enum class type {
 				file,   // copy file
 				dir,    // copy dir
 				recdir, // rec copy dir
@@ -168,8 +167,7 @@ namespace xmz {
 		}
 
 		namespace findtext {
-			struct findresult
-			{
+			struct findresult {
 					bool found = false;
 					int line_number = 0;
 					std::string line_content;

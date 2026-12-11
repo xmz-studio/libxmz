@@ -31,8 +31,7 @@
 
 namespace xmz::cmd {
 	namespace _runsh {
-		enum class shell_type
-		{
+		enum class shell_type {
 			sh,
 			bash
 		};

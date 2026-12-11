@@ -60,8 +60,7 @@ namespace xmz {
 #else
 		inline constexpr bool no_auto_space = false;
 #endif
-		class io_error : public std::system_error
-		{
+		class io_error : public std::system_error {
 			public:
 				explicit io_error(const std::string &message)
 				    : std::system_error(errno, std::generic_category(), message)
@@ -78,8 +77,7 @@ namespace xmz {
 		inline constexpr int MAX_FLUSH_RETRIES = 10;
 
 		/* temporarily set O_NONBLOCK on an fd */
-		class scoped_nonblock
-		{
+		class scoped_nonblock {
 			public:
 				explicit scoped_nonblock(int fd)
 				    : fd_(fd),
@@ -107,8 +105,7 @@ namespace xmz {
 				bool changed_;
 		};
 
-		class fd_buffer
-		{
+		class fd_buffer {
 			public:
 				explicit fd_buffer(int f, size_t cap = LINEAR_BUFFER_SIZE)
 				    : fd_(f),
@@ -334,8 +331,7 @@ namespace xmz {
 					if (timeout_ms <= 0)
 						return false;
 
-					struct pollfd pfd
-					{};
+					struct pollfd pfd {};
 
 					pfd.fd = fd_;
 					pfd.events = POLLOUT;
@@ -355,8 +351,7 @@ namespace xmz {
 				size_t total_written_ = 0;
 		};
 
-		class buffer_manager
-		{
+		class buffer_manager {
 			public:
 				static buffer_manager &instance()
 				{
@@ -521,28 +516,22 @@ namespace xmz {
 		}
 
 		template <typename T>
-		struct is_string_like : std::false_type
-		{};
+		struct is_string_like : std::false_type {};
 
 		template <>
-		struct is_string_like<std::string> : std::true_type
-		{};
+		struct is_string_like<std::string> : std::true_type {};
 
 		template <>
-		struct is_string_like<const char *> : std::true_type
-		{};
+		struct is_string_like<const char *> : std::true_type {};
 
 		template <>
-		struct is_string_like<char *> : std::true_type
-		{};
+		struct is_string_like<char *> : std::true_type {};
 
 		template <size_t N>
-		struct is_string_like<const char[N]> : std::true_type
-		{};
+		struct is_string_like<const char[N]> : std::true_type {};
 
 		template <size_t N>
-		struct is_string_like<char[N]> : std::true_type
-		{};
+		struct is_string_like<char[N]> : std::true_type {};
 
 		inline void print()
 		{}
@@ -638,8 +627,7 @@ namespace xmz {
 			flush(fd);
 		}
 
-		class scoped_fd
-		{
+		class scoped_fd {
 			public:
 				explicit scoped_fd(int f)
 				    : fd_(f)

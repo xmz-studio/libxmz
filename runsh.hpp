@@ -61,8 +61,7 @@ namespace xmz::cmd {
 		return run_shell(command, _runsh::shell_type::bash);
 	}
 
-	struct command_result
-	{
+	struct command_result {
 			int exit_code;
 			std::string stdout_output;
 			std::string stderr_output;
