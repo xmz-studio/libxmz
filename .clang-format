@@ -1,4 +1,3 @@
-# libxmz .clang-format
 ---
 Language: Cpp
 UseTab: ForIndentation
@@ -68,17 +67,6 @@ SeparateDefinitionBlocks: Always
 ReflowComments: false
 AlignTrailingComments: true
 CommentPragmas: '^[[:space:]]*NOLINT'
-SortIncludes: CaseSensitive
-IncludeBlocks: Preserve
-IncludeCategories:
-  - Regex:    '^<[^/]+>'
-    Priority: 1
-  - Regex:    '^<libxmz/'
-    Priority: 2
-  - Regex:    '^"'
-    Priority: 3
-  - Regex:    '.*'
-    Priority: 3
 IndentPPDirectives: None
 AlignEscapedNewlines: Left
 BreakBeforeTernaryOperators: true
@@ -160,17 +148,6 @@ SeparateDefinitionBlocks: Always
 ReflowComments: false
 AlignTrailingComments: true
 CommentPragmas: '^[[:space:]]*NOLINT'
-SortIncludes: CaseSensitive
-IncludeBlocks: Preserve
-IncludeCategories:
-  - Regex:    '^<[^/]+>'
-    Priority: 1
-  - Regex:    '^<libxmz/'
-    Priority: 2
-  - Regex:    '^"'
-    Priority: 3
-  - Regex:    '.*'
-    Priority: 3
 IndentPPDirectives: None
 AlignEscapedNewlines: Left
 BreakBeforeTernaryOperators: true

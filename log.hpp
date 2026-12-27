@@ -19,13 +19,13 @@
 
 #ifndef LIBXMZ_LOG_HPP
 #define LIBXMZ_LOG_HPP
+#include "color.hpp"
+#include "io.hpp"
+#include "time.hpp"
 #include <chrono>
 #include <ctime>
 #include <iomanip>
 #include <sstream>
-#include "color.hpp"
-#include "io.hpp"
-#include "time.hpp"
 
 namespace xmz {
 	namespace log {

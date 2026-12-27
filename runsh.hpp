@@ -20,12 +20,12 @@
 
 #ifndef LIBXMZ_RUNSH_HPP
 #define LIBXMZ_RUNSH_HPP
+#include "_runsh.hpp"
 #include <cstring>
 #include <string>
-#include <unistd.h>
-#include "_runsh.hpp"
 #include <sys/select.h>
 #include <sys/wait.h>
+#include <unistd.h>
 
 namespace xmz::cmd {
 	/* execute shell but do not capture output */

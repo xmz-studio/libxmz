@@ -19,6 +19,8 @@
 
 #ifndef LIBXMZ_FS_HPP
 #define LIBXMZ_FS_HPP
+#include "_fs.hpp"
+#include "io.hpp"
 #include <cerrno>
 #include <fcntl.h>
 #include <filesystem>
@@ -26,11 +28,9 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <sys/stat.h>
 #include <system_error>
 #include <vector>
-#include "_fs.hpp"
-#include "io.hpp"
-#include <sys/stat.h>
 
 namespace xmz {
 	namespace fs {
