@@ -1,6 +1,6 @@
 /*
  * ptr.hpp
- * Created by XMZ Studio and xhzer <xhzer@outlook.com> and amzxus <amzxus@outlook.com> on 2026-12-17
+ * Created by xhzer <xhzer@outlook.com> and amzxus <amzxus@outlook.com> on 2026-12-17
  * Copyright (c) 2026 XMZ Studio
  *
  * This library is free software; you can redistribute it and/or

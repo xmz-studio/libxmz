@@ -7,17 +7,7 @@ mkdir -p "$WORK/inc"
 ln -s "$ROOT" "$WORK/inc/libxmz"
 
 # platform exclusive has been excluded
-HEADERS=(
-  io.hpp
-  str.hpp
-  time.hpp
-  aux.hpp
-  fs.hpp
-  _fs.hpp
-  crash.hpp
-  log.hpp
-  runsh.hpp
-)
+HEADERS=(*.hpp)
 
 fail=0
 for h in "${HEADERS[@]}"
