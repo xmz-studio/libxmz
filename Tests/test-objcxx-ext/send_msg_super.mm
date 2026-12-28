@@ -19,6 +19,7 @@
 @end
 
 @implementation xmz_test_base
+
 - (NSInteger)value
 {
 	return 10;
@@ -33,12 +34,14 @@
 {
 	return @"base";
 }
+
 @end
 
 @interface xmz_test_child : xmz_test_base
 @end
 
 @implementation xmz_test_child
+
 - (NSInteger)value
 {
 	return 20;
@@ -53,10 +56,11 @@
 {
 	return @"child";
 }
+
 @end
 
 typedef struct {
-	long a, b, c, d;
+		long a, b, c, d;
 } xmz_big_struct;
 
 @interface xmz_test_struct_base : NSObject
@@ -64,17 +68,20 @@ typedef struct {
 @end
 
 @implementation xmz_test_struct_base
+
 - (xmz_big_struct)make_big
 {
 	xmz_big_struct s = {1, 2, 3, 4};
 	return s;
 }
+
 @end
 
 @interface xmz_test_struct_child : xmz_test_struct_base
 @end
 
 @implementation xmz_test_struct_child
+
 - (xmz_big_struct)make_big
 {
 	Class cur = objc_getClass("xmz_test_struct_child");
@@ -83,6 +90,7 @@ typedef struct {
 	s.d += 100;
 	return s;
 }
+
 @end
 
 static void test_super_int_return()

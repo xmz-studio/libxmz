@@ -8,7 +8,7 @@ mkdir -p "$WORK/inc"
 ln -s "$ROOT" "$WORK/inc/libxmz"
 
 SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
-xcode_cxx=$(xcrun --sdk iphoneos c++)
+xcode_cxx="$(xcrun --sdk iphoneos --find clang++)"
 CXX="${CXX:-$xcode_cxx}"
 BASE_FLAGS=(-std=c++20 -ObjC++ -isysroot "$SDK")
 

@@ -63,5 +63,5 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile Apple-related (syntax only)
+      - name: Compile Apple-related
         run: bash ${{ env.CI_ROOT }}/run-apple-tests.sh
