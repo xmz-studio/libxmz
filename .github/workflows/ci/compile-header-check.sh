@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
+shopt -s extglob
 ROOT=$(cd $(dirname $0)/.. && pwd)/../..
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
@@ -7,7 +8,7 @@ mkdir -p "$WORK/inc"
 ln -s "$ROOT" "$WORK/inc/libxmz"
 
 # platform exclusive has been excluded
-HEADERS=(*.hpp)
+HEADERS=(*.hpp !(apple-ios-objc.hpp|_apple-ios-objc.hpp))
 
 fail=0
 for h in "${HEADERS[@]}"
