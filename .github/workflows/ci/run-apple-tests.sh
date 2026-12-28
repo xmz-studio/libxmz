@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+ROOT=$(cd $(dirname $0)/.. && pwd)/../..
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+mkdir -p "$WORK/inc"
+ln -s "$ROOT" "$WORK/inc/libxmz"
+
+SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+xcode_cxx=$(xcrun --sdk iphoneos c++)
+CXX="${CXX:-$xcode_cxx}"
+BASE_FLAGS=(-std=c++20 -ObjC++ -isysroot "$SDK")
+
+TESTS=(
+  "test-ptr.mm|-fobjc-arc"
+  "test-objcxx-ext/test-objcxx-ext.mm|-fobjc-arc"
+  "test-objcxx-ext/send_msg_super.mm|-fno-objc-arc"
+)
+
+TESTS_SYNTAX=(
+  "test-a.mm|-fobjc-arc"
+  "webapp/main.mm|-fobjc-arc"
+  "fmapp/fm.hpp|-fobjc-arc"
+  "fmapp/main.mm|-fobjc-arc"
+)
+
+fail=0
+
+for entry in "${TESTS[@]}"
+do
+  t="${entry%%|*}"
+  arc="${entry##*|}"
+  name="${t%.mm}"
+  name="${name//\//_}"
+  out="$WORK/$name"
+  echo "=== build $t ($arc) ==="
+  if ! $CXX "${BASE_FLAGS[@]}" "$arc" -I"$WORK/inc" \
+        "$ROOT/Tests/$t" -o "$out"; then
+    echo "BUILD FAIL: $t"
+    fail=1
+    continue
+  fi
+  echo "=== run $t ==="
+  rundir="$WORK/run-$name"
+  mkdir -p "$rundir"
+  ( cd "$rundir" && "$out" ) || { echo "RUN FAIL: $t"; fail=1; }
+done
+
+for entry in "${TESTS_SYNTAX[@]}"
+do
+  t="${entry%%|*}"
+  arc="${entry##*|}"
+  echo "=== syntax $t ($arc) ==="
+  if ! $CXX "${BASE_FLAGS[@]}" "$arc" -fsyntax-only \
+        -I"$WORK/inc" "$ROOT/Tests/$t"; then
+    echo "SYNTAX FAIL: $t"
+    fail=1
+  fi
+done
+
+exit $fail
