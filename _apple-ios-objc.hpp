@@ -58,7 +58,7 @@ namespace xmz::ios {
 			[vc presentViewController:alert animated:YES completion:nil];
 		}
 	} /* namespace objc::alert::_ */
-} // namespace xmz::ios
+} /* namespace xmz::ios */
 #else
 #error "only apple platform and use objc/objc++ code, only then can it be used"
 #endif /* __OBJC__ && __APPLE__ */

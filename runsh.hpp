@@ -175,5 +175,5 @@ namespace xmz::cmd {
 	{
 		return run_shell_capture(command, _runsh::shell_type::bash);
 	}
-} // namespace xmz::cmd
+} /* namespace xmz::cmd */
 #endif /* LIBXMZ_RUNSH_HPP */

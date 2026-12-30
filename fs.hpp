@@ -259,6 +259,6 @@ namespace xmz {
 			outfile << text;
 			return true;
 		}
-	} // namespace fs
-} // namespace xmz
+	} /* namespace fs */
+} /* namespace xmz */
 #endif // LIBXMZ_FS_HPP

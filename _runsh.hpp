@@ -66,6 +66,6 @@ namespace xmz::cmd {
 		{
 			return (type == shell_type::bash) ? "bash" : "sh";
 		}
-	} // namespace _runsh
+	} /* namespace _runsh */
 } /* namespace xmz::cmd */
 #endif /* _LIBXMZ_RUNSH_HPP */

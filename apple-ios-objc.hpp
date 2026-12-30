@@ -135,10 +135,6 @@ namespace xmz::ios {
 		}
 	} /* namespace objc::make */
 
-	namespace objc {
-		namespace mk = make;
-	}
-
 	/* automatic layout assistance */
 	namespace objc::layout {
 		inline void center(UIView *view, UIView *inView)
@@ -360,10 +356,6 @@ namespace xmz::ios {
 			return [UIImage imageNamed:name];
 		}
 	} /* namespace objc::image */
-
-	namespace objc {
-		namespace img = image;
-	}
 
 	namespace objc::color {
 		inline UIColor *white()

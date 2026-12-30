@@ -114,5 +114,5 @@ namespace xmz {
 			xmz::fprintln(fd, "[" + tag + "]", args...);
 		}
 	} /* namespace log */
-} // namespace xmz
+} /* namespace xmz */
 #endif /* LIBXMZ_LOG_HPP */
