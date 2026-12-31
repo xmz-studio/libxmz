@@ -214,7 +214,13 @@ namespace xmz::ios {
 			[NSLayoutConstraint activateConstraints:constraints];
 		}
 
+#ifdef LIBXMZ_IOS_APPLE_OBJC_PAGE_HPP
+		__attribute__((
+		    deprecated("use xmz::ios::objc::page::fill"))) inline void
+		fill(UIView *view, UIView *inView, CGFloat padding = 0)
+#else  /* !LIBXMZ_IOS_APPLE_OBJC_PAGE_HPP */
 		inline void fill(UIView *view, UIView *inView, CGFloat padding = 0)
+#endif /* LIBXMZ_IOS_APPLE_OBJC_PAGE_HPP */
 		{
 			[NSLayoutConstraint activateConstraints:@[
 				[view.topAnchor constraintEqualToAnchor:inView.topAnchor

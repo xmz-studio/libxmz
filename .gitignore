@@ -16,3 +16,4 @@ Tests/obj/
 *.[oa]
 /Tests/fmapp/fm.app/fm
 /Tests/webapp/myapp.app/myapp
+/Tests/test-apple-ios-objc-tab/TabTest.app/TabTest
