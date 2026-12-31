@@ -63,5 +63,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install ldid
+        run: brew install ldid-procursus
       - name: Compile Apple-related
         run: bash ${{ env.CI_ROOT }}/run-apple-tests.sh
