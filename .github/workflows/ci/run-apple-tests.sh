@@ -42,7 +42,7 @@ do
     continue
   fi
 
-  ldid -M -S${ROOT}/.github/workflows/ci/ens.xml $t
+  ldid -M -S${ROOT}/.github/workflows/ci/ens.xml $out
   echo "=== run $t ==="
   rundir="$WORK/run-$name"
   mkdir -p "$rundir"
