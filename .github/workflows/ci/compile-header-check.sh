@@ -11,7 +11,7 @@ HEADERS=(*.hpp)
 filtered=()
 for f in "${HEADERS[@]}"; do
   case "$f" in
-    apple-ios-objc.hpp|_apple-ios-objc.hpp|apple-ios-ui.hpp|objcxx-ext.hpp|apple-ios-objc-tab.hpp) ;;
+    apple-ios-objc.hpp|_apple-ios-objc.hpp|apple-ios-ui.hpp|objcxx-ext.hpp|apple-ios-objc-tab.hpp|apple-ios-objc-page.hpp) ;;
     *) filtered+=("$f") ;;
   esac
 done

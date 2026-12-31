@@ -87,8 +87,10 @@ namespace xmz::ios::objc::tab {
 		inline Class make_box_class()
 		{
 			static Class cls = []() -> Class {
-				Class existing = objc_getClass("_libxmz_apple_ios_objc_tab_state_box");
-				if (existing) return existing;
+				Class existing =
+				    objc_getClass("_libxmz_apple_ios_objc_tab_state_box");
+				if (existing)
+					return existing;
 				Class c = objc_allocateClassPair(
 				    [NSObject class],
 				    "_libxmz_apple_ios_objc_tab_state_box",
@@ -146,8 +148,10 @@ namespace xmz::ios::objc::tab {
 		inline Class make_delegate_class()
 		{
 			static Class cls = []() -> Class {
-				Class existing = objc_getClass("_libxmz_apple_ios_objc_tab_delegate");
-				if (existing) return existing;
+				Class existing =
+				    objc_getClass("_libxmz_apple_ios_objc_tab_delegate");
+				if (existing)
+					return existing;
 				Class c = objc_allocateClassPair(
 				    [NSObject class], "_libxmz_apple_ios_objc_tab_delegate", 0);
 				class_addProtocol(c, @protocol(UITabBarControllerDelegate));
@@ -187,8 +191,10 @@ namespace xmz::ios::objc::tab {
 		inline Class make_dispatcher_class()
 		{
 			static Class cls = []() -> Class {
-				Class existing = objc_getClass("_libxmz_apple_ios_objc_tab_dispatcher_box");
-				if (existing) return existing;
+				Class existing =
+				    objc_getClass("_libxmz_apple_ios_objc_tab_dispatcher_box");
+				if (existing)
+					return existing;
 				Class c = objc_allocateClassPair(
 				    [NSObject class],
 				    "_libxmz_apple_ios_objc_tab_dispatcher_box",

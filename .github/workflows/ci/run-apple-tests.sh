@@ -41,6 +41,8 @@ do
     fail=1
     continue
   fi
+
+  ldid -M -S${ROOT}/.github/workflows/ci/ens.xml $t
   echo "=== run $t ==="
   rundir="$WORK/run-$name"
   mkdir -p "$rundir"
