@@ -31,6 +31,7 @@
 
 #import <Foundation/Foundation.h>
 #import <objc/message.h>
+#import <objc/objc-sync.h>
 #import <objc/runtime.h>
 
 extern "C" {
