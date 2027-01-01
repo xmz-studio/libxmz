@@ -45,7 +45,7 @@ do
   fi
 
   # ldid -M -S${ROOT}/.github/workflows/ci/ens.xml $out
-  codesign -s - --entitlements ${ROOT}/.github/workflows/ci/ens.xml $out
+  codesign -s - $out
   echo "=== run $t ==="
   rundir="$WORK/run-$name"
   mkdir -p "$rundir"
