@@ -12,7 +12,7 @@ SDK="$(xcrun --sdk macosx --show-sdk-path)"
 xcode_cxx="$(xcrun --sdk iphoneos --find clang++)"
 # xcode_cxx="$(xcrun --sdk macosx --find clang++)"
 CXX="${CXX:-$xcode_cxx}"
-BASE_FLAGS=(-std=c++20 -ObjC++ -target aarch64-apple-ios -framework Foundation -framework CoreFoundation)
+BASE_FLAGS=(-std=c++20 -ObjC++ -framework Foundation -framework CoreFoundation)
 
 TESTS=(
   "test-ptr.mm|-fobjc-arc"
