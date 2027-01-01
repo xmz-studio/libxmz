@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -uo pipefail
+set -uox pipefail
 
 ROOT=$(cd $(dirname $0)/.. && pwd)/../..
 WORK=$(mktemp -d)
