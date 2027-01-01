@@ -9,10 +9,10 @@ ln -s "$ROOT" "$WORK/inc/libxmz"
 
 IOS_SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
-# xcode_cxx="$(xcrun --sdk iphoneos --find clang++)"
-xcode_cxx="$(xcrun --sdk macosx --find clang++)"
+xcode_cxx="$(xcrun --sdk iphoneos --find clang++)"
+# xcode_cxx="$(xcrun --sdk macosx --find clang++)"
 CXX="${CXX:-$xcode_cxx}"
-BASE_FLAGS=(-std=c++20 -ObjC++ -target aarch64-apple-ios -isysroot -framework Foundation -framework CoreFoundation)
+BASE_FLAGS=(-std=c++20 -ObjC++ -target aarch64-apple-ios -framework Foundation -framework CoreFoundation)
 
 TESTS=(
   "test-ptr.mm|-fobjc-arc"
@@ -37,7 +37,7 @@ do
   name="${name//\//_}"
   out="$WORK/$name"
   echo "=== build $t ($arc) ==="
-  if ! $CXX "${BASE_FLAGS[@]}" "$SDK" "$arc" -I"$WORK/inc" \
+  if ! $CXX "${BASE_FLAGS[@]}" -isysroot "$SDK" "$arc" -I"$WORK/inc" \
         "$ROOT/Tests/$t" -o "$out"; then
     echo "BUILD FAIL: $t"
     fail=1
@@ -57,7 +57,7 @@ do
   t="${entry%%|*}"
   arc="${entry##*|}"
   echo "=== syntax $t ($arc) ==="
-  if ! $CXX "${BASE_FLAGS[@]}" "$IOS_SDK" "$arc" -fsyntax-only \
+  if ! $CXX "${BASE_FLAGS[@]}" -isysroot "$IOS_SDK" "$arc" -fsyntax-only \
         -I"$WORK/inc" "$ROOT/Tests/$t"; then
     echo "SYNTAX FAIL: $t"
     fail=1
