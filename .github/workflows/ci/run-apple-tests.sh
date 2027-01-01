@@ -7,8 +7,10 @@ trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/inc"
 ln -s "$ROOT" "$WORK/inc/libxmz"
 
-SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
-xcode_cxx="$(xcrun --sdk iphoneos --find clang++)"
+# SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+SDK="$(xcrun --sdk macosx --show-sdk-path)"
+# xcode_cxx="$(xcrun --sdk iphoneos --find clang++)"
+xcode_cxx="$(xcrun --sdk macosx --find clang++)"
 CXX="${CXX:-$xcode_cxx}"
 BASE_FLAGS=(-std=c++20 -ObjC++ -isysroot "$SDK" -framework Foundation -framework CoreFoundation)
 
@@ -42,7 +44,8 @@ do
     continue
   fi
 
-  ldid -M -S${ROOT}/.github/workflows/ci/ens.xml $out
+  # ldid -M -S${ROOT}/.github/workflows/ci/ens.xml $out
+  codesign -s - --entitlements ens.xml $out
   echo "=== run $t ==="
   rundir="$WORK/run-$name"
   mkdir -p "$rundir"
